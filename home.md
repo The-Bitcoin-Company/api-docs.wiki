@@ -80,3 +80,4 @@ Authorization: Bearer <refresh_token>
 - [Authentication](authentication)
 - [Account](account)
 - [Withdrawals](withdrawals)
+- [Gift Cards](giftcards)
