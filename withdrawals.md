@@ -1,6 +1,7 @@
 # Withdrawals
 
-Different endpoints to withdraw funds from your account and manage withdrawal settings.
+Different endpoints to withdraw funds from your account and manage withdrawal settings. All response examples are in 
+json and the response container as described in [home](home) is not included.
 
 ## Check Withdrawal Address
 

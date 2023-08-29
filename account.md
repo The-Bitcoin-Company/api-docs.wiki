@@ -147,7 +147,7 @@ null
 ## Request reset Password
 If a user has added an email to their account, they can request a password reset email.
 
-Path: POST `/auth/request-reset-password`
+Request: `POST <server-url>/auth/request-reset-password`
 
 needsToken: false
 
@@ -172,7 +172,7 @@ null
 ## Reset Password
 If a user has received a password reset email, they can use the reset token to set a new password.
 
-Path: POST `/auth/reset-password`
+Request: `POST <server-url>/auth/reset-password`
 
 needsToken: false
 
@@ -283,3 +283,165 @@ null
 - Could not parse json to a DeliveryAddress
 - Email already confirmed
 - Email does not match user's email
+
+## Referral Activity
+
+Request: `GET <server-url>/users/referral-activity`
+
+needsToken: true
+
+### Parameters
+
+None
+
+### Response
+
+- result: Array[ReferralBonus]
+
+
+ReferralBonus:
+
+- id: Number
+- date: Number
+- amount: Number - in satoshis
+- bonusType: String - [NewUser, SignUpBonus, PurchasedGiftCardBonus]
+
+#### Example
+
+```json
+[
+  {
+    "id": 2,
+    "date": 1643748792,
+    "amount": 1000,
+    "activityType": "SignUpBonus"
+  },
+  {
+    "id": 1,
+    "date": 1643700000,
+    "amount": 0,
+    "activityType": "NewUser"
+  }
+]
+```
+
+## User Activity
+
+Request: `GET <server-url>/users/activity`
+
+needsToken: true
+
+### Parameters
+
+None
+
+### Response
+
+- result: Array[UserWithdrawal | ReferralBonus | SVSCard | RewardActivity]
+
+UserWithdrawal:
+
+- id: Number
+- date: Number
+- address: String
+- amount: Number - in satoshis
+- txId: String - Optional
+- confirmations: Number - Optional
+- activityType: String - always Withdrawal
+
+ReferralBonus:
+
+- id: Number
+- date: Number
+- amount: Number - in satoshis
+- bonusType: String - [NewUser, SignUpBonus, PurchasedGiftCardBonus]
+
+SVSCard:
+
+- cardType: String - Always "SVS" for
+- id: Number - TBC's id for this order
+- name: String - Name of company
+- date: Number - Epoch second of when order was created
+- isOpenLoop: Boolean
+- amountUsd: Number - USD value of the purchased card
+- amountSats: Number - Amount of sats charged for the card
+- btcPrice: Number - The bitcoin price at the time of the purchase
+- archived: Boolean - if the user has archived this card
+- status: String - [Unpaid, Pending, Completed, Cancelled, Sent, Claimed, SentToFulfillment, Shipped]
+- paymentType: String - [Lightning, CreditCard]
+- claimData: SVSGiftCardClaimData
+- activityType: String - always PurchasedGiftCard
+
+SVSGiftCardClaimData:
+
+- claimLink: String - Optional, link to claim gift card
+- barcodePath: String - Optional, link to image of barcode
+- barcodeChars: String - Optional, characters that represent the barcode
+- barcodeType: String - type of barcode [None, Code128, QR, PDF417, Aztec, ITF, _2D, Code39, Code93]
+- codes: Array[Code]
+
+RewardActivity:
+- id: Long,
+- rewardType: String
+- rewardSubtype: String
+- amount: Number - Optional reward amount in sats
+- amountUsd: Number - Optional reward amount in USD
+- date: Number - Epoch second of when reward was issued
+- merchant: String - The merchant that issued the reward
+- imageUrl: String - Optional logo image url
+- transactionAmount: Number - Original transaction amount in USD
+- description: String - Description of the reward activity
+- surveyUrl: String - Optional survey url
+
+Code:
+
+- label: String - Optional
+- value: String
+
+#### Example
+
+```json
+[
+  {
+    "id": 1,
+    "date": 1643748712,
+    "address": "bc1q48t2wq27gturlm5syjy8ah2qqv0yflrm3hwmms",
+    "amount": 100000,
+    "txId": "84db03d5b4640ee253035861a6334d97672555c42cd0164b5ba5ac1e50320097",
+    "confirmations": 42,
+    "activityType": "Withdrawal"
+  },
+  {
+    "id": 1,
+    "date": 1643748792,
+    "amount": 1000,
+    "activityType": "SignUpBonus"
+  },
+  {
+    "cardType": "SVS",
+    "id": 1,
+    "productId": "SVR1020504",
+    "name": "GameStop",
+    "date": 1638761037,
+    "amountUsd": 50.00,
+    "amountSats": 131504,
+    "satsBack": 250,
+    "btcPrice": 50000,
+    "archived": false,
+    "status": "Completed",
+    "paymentType": "Lightning",
+    "activityType": "PurchasedGiftCard",
+    "claimData": {
+      "barcodePath": "https://stage-bc.egifter.com/?q=252210036108000008114052189129184108005199060058201028173022082133063207176138149027110181052026123053038068146123131045113238048057084034011195237049114160115245013203102167161084119161029014164070129180247076171039079019044224070132036109",
+      "barcodeType": "Code128",
+      "codes": [
+        {
+          "label": "Code",
+          "value": "8611795736152316"
+        }
+      ]
+    }
+  }
+]
+```
+
