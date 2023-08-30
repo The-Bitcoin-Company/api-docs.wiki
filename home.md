@@ -24,7 +24,7 @@ All API responses are returned in a response container that either returns the r
 case of such. Error responses are return with an appropriate HTTP error status code (eg.: 401) which is also part of the 
 json resonse. The response container looks like the following.
 
-#### Successful response (200 OK)
+**Successful response (200 OK)**
 ```json
 {
   "statusCode": 200,
@@ -35,7 +35,7 @@ json resonse. The response container looks like the following.
 }
 ```
 
-#### Error response (400 Bad Request)
+**Error response (400 Bad Request)**
 ```json
 {
   "statusCode": 400,
@@ -76,7 +76,7 @@ the refresh token, the `Authorization` header should contain the refresh token a
 Authorization: Bearer <refresh_token>
 ```
 
-## API endpoints
+## API endpoints by category
 - [Authentication](authentication)
 - [Account](account)
 - [Withdrawals](withdrawals)
