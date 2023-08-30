@@ -1,5 +1,7 @@
 # Gift Cards
 
+**WARNING:** Parts of this documentation is out of date. We are working on updating it.
+
 APIs for listing, quote, purchase and manage gift cards.
 
 ## List Products
@@ -412,3 +414,224 @@ needsToken: true
 - An order of $purchaseAmount will bring you to $combinedDailyAmount which is over the daily limit $DAILY_LIMIT
 - $purchaseAmount is larger than the individual order limit $singleLimit
 
+## Create Invoice for Gift
+
+Used for purchasing a gift card with Lightning as a gift sent by email to the recipient.
+
+Request: `POST <server-url>/svs/create-gift-invoice`
+
+needsToken: true
+
+### Parameters
+
+- productId: String
+- cardValue: Number
+- quantity: Number
+- email: String
+- to: String
+- from: String
+- message: String - Optional
+
+### Response
+
+- orderId: Number
+- invoice: String
+- satsBack: Number
+
+**Example**
+
+```json
+{
+  "orderId": 1,
+  "invoice": "lnbc23410n1pserperpp59qeu5p2d6stcsfkt3w4sl4hj5d3f798vd2d8k2p0nx2xpfaxhwlqdq6fag975j92324yn3qgfhhgw3qvccqzpgxqzfvsp54eqs65gdgxmzx779l5kd4dq2tlhwwcna69382tl80f5fsz7hzu3q9qyyssqjhxudpjlu6amzc3vayhfulpty4dt0scl6js8ur7ftcn3nvhdv32r2y890tm5dedfjmu70njluhk6gscjs4kmnngps2rzgt34tuvzhzcq886f9e",
+  "satsBack": 100
+}
+```
+
+### Potential Errors
+
+- Could not parse json to a SVSCreateGiftInvoiceRequest
+- Invalid email
+- No SVS product with id $id
+- Invalid cardValue for product
+- No user found with userId
+- An order of $purchaseAmount will bring you to $combinedMonthlyAmount which is over the monthly limit $MONTHLY_LIMIT
+- An order of $purchaseAmount will bring you to $combinedWeeklyAmount which is over the weekly limit $WEEKLY_LIMIT
+- An order of $purchaseAmount will bring you to $combinedDailyAmount which is over the daily limit $DAILY_LIMIT
+- $purchaseAmount is larger than the individual order limit $singleLimit
+
+## Create Invoice for Physical Delivery
+
+Used for purchasing a gift card with Lightning for physical delivery
+
+Request: `POST <server-url>/svs/create-physical-invoice`
+
+needsToken: true
+
+### Parameters
+
+- productId: String
+- cardValue: Number
+- quantity: Number
+- shippingMethodId: String
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code
+- state: String - Two-letter code
+- zip: String
+
+### Response
+
+- orderId: Number
+- invoice: String
+- satsBack: Number
+
+**Example**
+
+```json
+{
+  "orderId": 1,
+  "invoice": "lnbc23410n1pserperpp59qeu5p2d6stcsfkt3w4sl4hj5d3f798vd2d8k2p0nx2xpfaxhwlqdq6fag975j92324yn3qgfhhgw3qvccqzpgxqzfvsp54eqs65gdgxmzx779l5kd4dq2tlhwwcna69382tl80f5fsz7hzu3q9qyyssqjhxudpjlu6amzc3vayhfulpty4dt0scl6js8ur7ftcn3nvhdv32r2y890tm5dedfjmu70njluhk6gscjs4kmnngps2rzgt34tuvzhzcq886f9e",
+  "satsBack": 100
+}
+```
+
+### Potential Errors
+
+- Could not parse json to a SVSCreatePhysicalInvoiceRequest
+- Invalid shipping method id in request
+- Invalid zip code in request
+- No SVS product with id $id
+- Invalid cardValue for product
+- No user found with userId
+- An order of $purchaseAmount will bring you to $combinedMonthlyAmount which is over the monthly limit $MONTHLY_LIMIT
+- An order of $purchaseAmount will bring you to $combinedWeeklyAmount which is over the weekly limit $WEEKLY_LIMIT
+- An order of $purchaseAmount will bring you to $combinedDailyAmount which is over the daily limit $DAILY_LIMIT
+- $purchaseAmount is larger than the individual order limit $singleLimit
+
+## Invoice Status
+
+Checking the status if an invoice has been paid.
+
+If paid, returns the claim data, otherwise, returns an error.
+
+Request: `POST <server-url>/svs/invoice-status`
+
+needsToken: true
+
+### Parameters
+
+- invoice: String
+
+### Response
+
+- cardType: String - Always "SVS"
+- id: Number - TBC's id for this order
+- name: String - Name of company
+- date: Number - Epoch second of when order was created
+- isOpenLoop: Boolean
+- amountUsd: Number - USD value of the purchased card
+- amountSats: Number - Amount of sats charged for the card
+- btcPrice: Number - The bitcoin price at the time of the purchase
+- archived: Boolean - if the user has archived this card
+- status: String - [Unpaid, Pending, Completed, Cancelled, Sent, Claimed, SentToFulfillment, Shipped]
+- paymentType: String - [Lightning, CreditCard]
+- activityType: String - always PurchasedGiftCard
+- claimData: SVSGiftCardClaimData - Optional
+
+SVSGiftCardClaimData:
+
+- claimLink: String - Optional, link to claim gift card
+- barcodePath: String - Optional, link to image of barcode
+- barcodeChars: String - Optional, characters that represent the barcode
+- barcodeType: String - type of barcode [None, Code128, QR, PDF417, Aztec, ITF, _2D, Code39, Code93]
+- codes: Array[Code]
+
+Code:
+
+- label: String - Optional
+- value: String
+
+**Example**
+
+```json
+{
+  "cardType": "SVS",
+  "id": 1,
+  "productId": "SVR1020504",
+  "name": "GameStop",
+  "date": 1638761037,
+  "amountUsd": 50.00,
+  "amountSats": 131504,
+  "satsBack": 250,
+  "btcPrice": 50000,
+  "archived": false,
+  "status": "Completed",
+  "paymentType": "Lightning",
+  "activityType": "PurchasedGiftCard",
+  "claimData": {
+    "barcodePath": "https://stage-bc.egifter.com/?q=252210036108000008114052189129184108005199060058201028173022082133063207176138149027110181052026123053038068146123131045113238048057084034011195237049114160115245013203102167161084119161029014164070129180247076171039079019044224070132036109",
+    "barcodeType": "Code128",
+    "codes": [
+      {
+        "label": "Code",
+        "value": "8611795736152316"
+      }
+    ]
+  }
+}
+```
+
+### Potential Errors
+
+- Could not parse json to a SVSInvoiceStatusRequest
+- Invoice does not originate from TBC
+- Invoice has not been paid
+- Invoice is not associated with a svs gift card order
+
+## List Shipping methods
+
+Returns all available shipping methods for SVS cards
+
+Request: `GET <server-url>/svs/shipping-methods`
+
+needsToken: false
+
+### Parameters
+
+None
+
+### Response
+
+- result: Array[SVSShippingMethod]
+
+SVSShippingMethod:
+
+- id: String
+- carrier: String - Optional
+- description: String - Optional
+- cost: Number - Optional
+- shippingType: String - [DirectDelivery, Bulk]
+
+**Example**
+
+```json
+[
+  {
+    "id": "F2DA",
+    "carrier": "",
+    "description": "Two Day Delivery",
+    "cost": 28.00,
+    "shippingType": "Bulk"
+  }
+]
+```
+
+### Potential Errors
+
+- Missing token
+- Invalid token
+- No user associated with token

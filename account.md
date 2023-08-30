@@ -772,3 +772,173 @@ needsToken: true
 ### Potential Errors
 
 - Could not parse json to a GetUserLimitsRequest
+
+## List Purchased Cards
+
+Returns all the gift cards the user has purchased, sorted by the date descending
+
+Request: `GET <server-url>/user/gitftcards`
+
+needsToken: true
+
+### Query String Params
+
+- size: Number - Optional, number of items to return
+- offset: Number - Optional, offset in the list of the items to return
+
+### Parameters
+
+None
+
+### Response
+
+Object containing arrays of products. Each array is named by the provider, since we only support SVS at the time, this
+will be the only array.
+
+The SVS array will be of card objects containing:
+
+- cardType: String - Always "SVS" for
+- id: Number - TBC's id for this order
+- name: String - Name of company
+- date: Number - Epoch second of when order was created
+- isOpenLoop: Boolean
+- amountUsd: Number - USD value of the purchased card
+- amountSats: Number - Amount of sats charged for the card
+- btcPrice: Number - The bitcoin price at the time of the purchase
+- archived: Boolean - if the user has archived this card
+- status: String - [Unpaid, Pending, Completed, Cancelled, Sent, Claimed, SentToFulfillment, Shipped]
+- paymentType: String - [Lightning, CreditCard]
+- activityType: String - always PurchasedGiftCard
+- claimData: SVSGiftCardClaimData
+
+SVSGiftCardClaimData:
+
+- claimLink: String - Optional, link to claim gift card
+- barcodePath: String - Optional, link to image of barcode
+- barcodeChars: String - Optional, characters that represent the barcode
+- barcodeType: String - type of barcode [None, Code128, QR, PDF417, Aztec, ITF, _2D, Code39, Code93]
+- codes: Array[Code]
+
+Code:
+
+- label: String - Optional
+- value: String
+
+**Example**
+
+```json
+{
+  "svs": [
+    {
+      "cardType": "SVS",
+      "id": 1,
+      "productId": "SVR1020504",
+      "name": "GameStop",
+      "date": 1638761037,
+      "amountUsd": 50.00,
+      "amountSats": 131504,
+      "satsBack": 250,
+      "btcPrice": 50000,
+      "archived": false,
+      "status": "Completed",
+      "paymentType": "Lightning",
+      "activityType": "PurchasedGiftCard",
+      "claimData": {
+        "barcodePath": "https://stage-bc.egifter.com/?q=252210036108000008114052189129184108005199060058201028173022082133063207176138149027110181052026123053038068146123131045113238048057084034011195237049114160115245013203102167161084119161029014164070129180247076171039079019044224070132036109",
+        "barcodeType": "Code128",
+        "codes": [
+          {
+            "label": "Code",
+            "value": "8611795736152316"
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+### Potential Errors
+
+- Missing token
+- Invalid token
+- No user associated with token
+
+## Archive Gift card
+
+Archives a gift card if it currently unarchived. Unarchives a gift card if it currently archived.
+
+Request: `POST <server-url>/svs/archive-gift-card`
+
+needsToken: true
+
+### Parameters
+
+- cardId: Number - Same id returned in List Purchased Cards
+
+### Response
+
+- cardType: String - Always "SVS"
+- id: Number - TBC's id for this order
+- name: String - Name of company
+- date: Number - Epoch second of when order was created
+- isOpenLoop: Boolean
+- amountUsd: Number - USD value of the purchased card
+- amountSats: Number - Amount of sats charged for the card
+- btcPrice: Number - The bitcoin price at the time of the purchase
+- archived: Boolean - if the user has archived this card
+- status: String - [Unpaid, Pending, Completed, Cancelled, Sent, Claimed, SentToFulfillment, Shipped]
+- paymentType: String - [Lightning, CreditCard]
+- activityType: String - always PurchasedGiftCard
+- claimData: SVSGiftCardClaimData
+
+SVSGiftCardClaimData:
+
+- claimLink: String - Optional, link to claim gift card
+- barcodePath: String - Optional, link to image of barcode
+- barcodeChars: String - Optional, characters that represent the barcode
+- barcodeType: String - type of barcode [None, Code128, QR, PDF417, Aztec, ITF, _2D, Code39, Code93]
+- codes: Array[Code]
+
+Code:
+
+- label: String - Optional
+- value: String
+
+**Example**
+
+```json
+{
+  "cardType": "SVS",
+  "id": 1,
+  "productId": "SVR1020504",
+  "name": "GameStop",
+  "date": 1638761037,
+  "amountUsd": 50.00,
+  "amountSats": 131504,
+  "satsBack": 250,
+  "btcPrice": 50000,
+  "archived": false,
+  "status": "Completed",
+  "paymentType": "Lightning",
+  "activityType": "PurchasedGiftCard",
+  "claimData": {
+    "barcodePath": "https://stage-bc.egifter.com/?q=252210036108000008114052189129184108005199060058201028173022082133063207176138149027110181052026123053038068146123131045113238048057084034011195237049114160115245013203102167161084119161029014164070129180247076171039079019044224070132036109",
+    "barcodeType": "Code128",
+    "codes": [
+      {
+        "label": "Code",
+        "value": "8611795736152316"
+      }
+    ]
+  }
+}
+```
+
+### Potential Errors
+
+- Could not parse json to a ArchiveGiftCardRequest
+- Could not find order with given orderId
+- Order does not belong to current user
+- Order has not been completed
+
