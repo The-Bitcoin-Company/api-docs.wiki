@@ -18,7 +18,7 @@ needsToken: false
 
 - result: Boolean
 
-#### Example
+**Example**
 
 ```json
 true
@@ -43,8 +43,7 @@ needsToken: true
 
 - result: Number - The user's TBC id
 
-#### Example
-
+**Example**
 ```json
 1
 ```
@@ -77,8 +76,7 @@ needsToken: true
 
 null
 
-#### Example
-
+**Example**
 ```json
 null
 ```
@@ -104,8 +102,7 @@ needsToken: true
 
 - result: Boolean - Should always be true
 
-#### Example
-
+**Example**
 ```json
 true
 ```
@@ -134,8 +131,7 @@ needsToken: true
 
 None
 
-#### Example
-
+**Example**
 ```json
 null
 ```
@@ -159,8 +155,7 @@ needsToken: false
 
 None
 
-#### Example
-
+**Example**
 ```json
 null
 ```
@@ -196,8 +191,7 @@ User:
 - balance: Number - In satoshis
 - pendingBalance: Number - In satoshis
 
-#### Example
-
+**Example**
 ```json
 {
   "accessToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2MWNkMGY3MWU2N2RiNzZlNjU0YTYxMGUiLCJzY29wZSI6IlVTRVJfUkVBRF9XUklURV9BTEwiLCJ1c2VybmFtZSI6IiJ9.rOzkj9GRxEZbLwFR0cRgUa_Cu3rp2b3BqGHYtf5sGbw0rCo7MdC-5hJwZYnAP8ATVrAaiiTbhsHap3127t-16Q",
@@ -238,8 +232,7 @@ None
 - balance: Number - In satoshis
 - pendingBalance: Number - In satoshis
 
-#### Example
-
+**Example**
 ```json
 {
   "id": 1,
@@ -272,8 +265,7 @@ needsToken: true
 
 Null
 
-#### Example
-
+**Example**
 ```json
 null
 ```
@@ -306,8 +298,7 @@ ReferralBonus:
 - amount: Number - in satoshis
 - bonusType: String - [NewUser, SignUpBonus, PurchasedGiftCardBonus]
 
-#### Example
-
+**Example**
 ```json
 [
   {
@@ -398,8 +389,7 @@ Code:
 - label: String - Optional
 - value: String
 
-#### Example
-
+**Example**
 ```json
 [
   {
