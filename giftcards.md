@@ -1,26 +1,23 @@
-## SVS Gift Cards
+# Gift Cards
 
-APIs for purchasing gift cards
+APIs for listing, quote, purchase and manage gift cards.
 
-their api docs:
-https://stage-solutionsb2b-api.storedvalue.com/index.html
+## List Products
 
-### List Products
-
-Path: GET `/giftcards`
+Request: `GET <server-url>/giftcards`
 
 needsToken: optional - if it is set, it will show the user's referral bonus in the `satsBackPercentage`
 
-#### Query String Params
+### Query String Params
 
 - size: Number - Optional, number of items to return
 - offset: Number - Optional, offset in the list of the items to return
 
-#### Parameters
+### Parameters
 
 None
 
-#### Response
+### Response
 
 Object containing arrays of products. Each array is named by the provider, since we only support SVS at the time, this
 will be the only array.
@@ -43,7 +40,7 @@ The SVS array will be of card objects containing:
 - defaultSatsBackPercentage: Number
 - isOpenLoop: Boolean
 - categories: Array[String]
-- cardType: String - this will always be `SVSCard`
+- cardType: String
 
 **Example**
 
@@ -166,24 +163,23 @@ The SVS array will be of card objects containing:
 }
 ```
 
-#### Potential Errors
+### Potential Errors
 
-- None (unless we or SVS are down or something)
+- None (unless we or all our card providers are down or something)
 
-### List Offers for User
+## List Offers for User
 
-Path: GET `/svs/offers-for-user`
+Request: `GET <server-url>/svs/offers-for-user`
 
 needsToken: true
 
-#### Parameters
+### Parameters
 
 None
 
-#### Response
+### Response
 
-Object containing arrays of products. Each array is named by the provider, since we only support SVS at the time, this
-will be the only array.
+Object containing arrays of products. Right now we only have products in the SVS category.
 
 The SVS array will be of card objects containing:
 
@@ -202,7 +198,7 @@ The SVS array will be of card objects containing:
 - defaultSatsBackPercentage: Number
 - isOpenLoop: Boolean
 - categories: Array[String]
-- cardType: String - this will always be `SVSCard`
+- cardType: String
 
 **Example**
 
@@ -325,19 +321,19 @@ The SVS array will be of card objects containing:
 }
 ```
 
-#### Potential Errors
+### Potential Errors
 
-- None (unless we or SVS are down or something)
+- None
 
-### Quote Gift Card
+## Quote Gift Card
 
 Used for getting the cost of a gift card
 
-Path: POST `/svs/quote-card`
+Request: `POST <server-url>/svs/quote-card`
 
 needsToken: true
 
-#### Parameters
+### Parameters
 
 - productId: String
 - cardValue: Number
@@ -345,7 +341,7 @@ needsToken: true
 - purchaseType: String - [Lightning, CreditCard] - currently must be Lightning
 - shippingMethodId: String - Optional, from List Shipping methods
 
-#### Response
+### Response
 
 - usdCost: Number
 - satsCost: Number
@@ -365,7 +361,7 @@ needsToken: true
 }
 ```
 
-#### Potential Errors
+### Potential Errors
 
 - Could not parse json to a QuoteSVSGiftCardRequest
 - Invalid auth token
@@ -375,21 +371,21 @@ needsToken: true
 - No user found with userId
 - Invalid shipping method id in request
 
-### Create Invoice
+## Create Invoice
 
 Used for purchasing a gift card with Lightning
 
-Path: POST `/svs/create-invoice`
+Request: `POST <server-url>/svs/create-invoice`
 
 needsToken: true
 
-#### Parameters
+### Parameters
 
 - productId: String
 - cardValue: Number
 - quantity: Number
 
-#### Response
+### Response
 
 - orderId: Number
 - invoice: String
@@ -405,7 +401,7 @@ needsToken: true
 }
 ```
 
-#### Potential Errors
+### Potential Errors
 
 - Could not parse json to a SVSCreateInvoiceRequest
 - No SVS product with id $id
