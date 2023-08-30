@@ -1,4 +1,4 @@
-# The Bitcoin Company API Documentation
+# TBC API Documentation
 
 Welcome to The Bitcoin Company API documentation! Here you will find all the information you need to integrate our API 
 into your application and leverage our services. Our API provides a comprehensive set of endpoints that allow you to buy 
