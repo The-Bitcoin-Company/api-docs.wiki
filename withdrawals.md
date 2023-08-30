@@ -87,7 +87,7 @@ UserWithdrawal:
 - confirmations: Number - Optional
 - activityType: String - always Withdrawal
 
-##### Example
+**Example**
 
 ```json
 [

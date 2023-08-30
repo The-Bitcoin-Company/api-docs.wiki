@@ -101,7 +101,7 @@ User:
 - balance: Number - In satoshis
 - pendingBalance: Number - In satoshis
 
-##### Example
+**Example**
 
 ```json
 {
@@ -155,7 +155,7 @@ User:
 - balance: Number - In satoshis
 - pendingBalance: Number - In satoshis
 
-##### Example
+**Example**
 
 ```json
 {
@@ -201,7 +201,7 @@ needsToken: true
 - balance: Number - In satoshis
 - pendingBalance: Number - In satoshis
 
-##### Example
+**Example**
 
 ```json
 {
@@ -253,7 +253,7 @@ User:
 - balance: Number - In satoshis
 - pendingBalance: Number - In satoshis
 
-##### Example
+**Example**
 
 ```json
 {
@@ -302,7 +302,7 @@ User:
 - balance: Number - In satoshis
 - pendingBalance: Number - In satoshis
 
-##### Example
+**Example**
 
 ```json
 {
@@ -344,7 +344,7 @@ None
 - accessToken: String
 - refreshToken: String
 
-##### Example
+**Example**
 
 ```json
 {

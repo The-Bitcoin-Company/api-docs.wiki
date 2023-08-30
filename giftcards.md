@@ -45,7 +45,7 @@ The SVS array will be of card objects containing:
 - categories: Array[String]
 - cardType: String - this will always be `SVSCard`
 
-##### Example
+**Example**
 
 ```json
 {
@@ -204,7 +204,7 @@ The SVS array will be of card objects containing:
 - categories: Array[String]
 - cardType: String - this will always be `SVSCard`
 
-##### Example
+**Example**
 
 ```json
 {
@@ -353,7 +353,7 @@ needsToken: true
 - satsBack: Number
 - bitcoinPrice: Number
 
-##### Example
+**Example**
 
 ```json
 {
@@ -395,7 +395,7 @@ needsToken: true
 - invoice: String
 - satsBack: Number
 
-##### Example
+**Example**
 
 ```json
 {
