@@ -435,3 +435,340 @@ Code:
 ]
 ```
 
+## Get Delivery Addresses
+
+Request: `GET <server-url>/users/delivery-address`
+
+needsToken: true
+
+### Parameters
+
+None
+
+### Response
+
+- result: Array[DeliveryAddress]
+
+DeliveryAddress:
+
+- id: Number
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code
+- state: String - Two-letter code
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+**Example**
+
+```json
+[
+  {
+    "id": 1,
+    "recipient": "Ben Carman",
+    "addressLine1": "12345 Example Street",
+    "addressLine2": "Unit 103",
+    "city": "Austin",
+    "country": "US",
+    "state": "TX",
+    "zip": "78746",
+    "addressType": "Home"
+  },
+  {
+    "id": 1,
+    "recipient": "Satoshi Nakamoto",
+    "addressLine1": "789 Fake Road",
+    "city": "New York",
+    "country": "US",
+    "state": "NY",
+    "zip": "06390",
+    "addressType": "Friend"
+  }
+]
+```
+
+### Potential Errors
+
+- No exists with id userId
+
+## Add Delivery Address
+
+Request: `POST <server-url>/users/delivery-addresses/add`
+
+needsToken: true
+
+### Parameters
+
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code ex: `US`
+- state: String - Two-letter code or spelled out
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+### Response
+
+- id: Number
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code
+- state: String - Two-letter code
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+**Example**
+
+```json
+{
+  "id": 1,
+  "recipient": "Ben Carman",
+  "addressLine1": "12345 Example Street",
+  "addressLine2": "Unit 103",
+  "city": "Austin",
+  "country": "US",
+  "state": "TX",
+  "zip": "78746",
+  "addressType": "Home"
+}
+```
+
+### Potential Errors
+
+- Could not parse json to a DeliveryAddress
+- No exists with id userId
+
+## Update Delivery Address
+
+Request: `POST <server-url>/users/delivery-addresses/update`
+
+needsToken: true
+
+### Parameters
+
+- id: Number
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code ex: `US`
+- state: String - Two-letter code or spelled out
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+### Response
+
+- id: Number
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code
+- state: String - Two-letter code
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+**Example**
+
+```json
+{
+  "id": 1,
+  "recipient": "Ben Carman",
+  "addressLine1": "12345 Example Street",
+  "addressLine2": "Unit 103",
+  "city": "Austin",
+  "country": "US",
+  "state": "TX",
+  "zip": "78746",
+  "addressType": "Home"
+}
+```
+
+### Potential Errors
+
+- Could not parse json to a DeliveryAddress
+- No exists with id userId
+- Must provide delivery address id
+
+## Delete Delivery Address
+
+Request: `POST <server-url>/users/delivery-addresses/delete`
+
+needsToken: true
+
+### Parameters
+
+- id: Number
+
+### Response
+
+- result: Array[DeliveryAddress]
+
+DeliveryAddress:
+
+- id: Number
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code
+- state: String - Two-letter code
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+**Example**
+
+```json
+[
+  {
+    "id": 1,
+    "recipient": "Ben Carman",
+    "addressLine1": "12345 Example Street",
+    "addressLine2": "Unit 103",
+    "city": "Austin",
+    "country": "US",
+    "state": "TX",
+    "zip": "78746",
+    "addressType": "Home"
+  },
+  {
+    "id": 1,
+    "recipient": "Satoshi Nakamoto",
+    "addressLine1": "789 Fake Road",
+    "city": "New York",
+    "country": "US",
+    "state": "NY",
+    "zip": "06390",
+    "addressType": "Friend"
+  }
+]
+```
+
+### Potential Errors
+
+- Could not parse json to a DeleteDeliveryAddressRequest
+- No exists with id userId
+- No delivery address exists with given id
+- User does not own delivery address $id
+
+## List Favorite Brands
+
+Request: `GET <server-url>/users/favorite/brands`
+
+needsToken: true
+
+### Parameters
+
+None
+
+### Response
+
+- result: Array[String] - List of Favorite brands
+
+**Example**
+
+```json
+[
+  "GameStop",
+  "Amazon"
+]
+```
+
+## Favorite Brands
+
+Request: `POST <server-url>/users/favorite/brands/add`
+
+needsToken: true
+
+### Parameters
+
+- brandNames: Vector[String]
+
+### Response
+
+- result: Array[String] - List of Favorite brands
+
+**Example**
+
+```json
+[
+  "GameStop",
+  "Amazon"
+]
+```
+
+## Unfavorite Brand
+
+Request: `POST <server-url>/users/favorite/brands/remove`
+
+needsToken: true
+
+### Parameters
+
+- brandName: String
+
+### Response
+
+- result: Array[String] - List of Favorite brands
+
+**Example**
+
+```json
+[
+  "GameStop",
+  "Amazon"
+]
+```
+
+## Get User Limits
+
+To see how much of the user's limit they've spent on this product
+
+Request: `POST <server-url>/svs/limits`
+
+needsToken: true
+
+### Parameters
+
+- productId: String
+
+### Response
+
+- isOpenLoop: Boolean
+- monthlySpent: Number
+- weeklySpent: Number
+- dailySpent: Number
+- monthlyLimit: Number
+- weeklyLimit: Number
+- dailyLimit: Number
+- singleLimit: Number
+
+**Example**
+
+```json
+{
+  "isOpenLoop": false,
+  "monthlySpent": 400,
+  "weeklySpent": 300,
+  "dailySpent": 100,
+  "monthlyLimit": 150000,
+  "weeklyLimit": 50000,
+  "dailyLimit": 20000,
+  "singleLimit": 2000
+}
+```
+
+### Potential Errors
+
+- Could not parse json to a GetUserLimitsRequest
