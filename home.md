@@ -1,4 +1,8 @@
-# TBC API Documentation
+# TBC Integration Documentation
+
+TBC provides 2 main ways to integrate. If you would like to embed our UI in your own application, check out the [Embed docs](embed). If you would like to utilize our API, continue to the API docs below.
+
+## TBC API Documentation
 
 Welcome to The Bitcoin Company API documentation! Here you will find all the information you need to integrate our API 
 into your application and leverage our services. Our API provides a comprehensive set of endpoints that allow you to buy 
@@ -16,9 +20,9 @@ enforce rate limiting on certain endpoints to ensure fair usage of our API. If y
 while integrating our API, our support team is here to help. Feel free to reach out to us with any inquiries or feedback 
 you may have.
 
-## General API design
+### General API design
 
-### Responses
+#### Responses
 
 All API responses are returned in a response container that either returns the requested data or a json encoded error in 
 case of such. Error responses are return with an appropriate HTTP error status code (eg.: 401) which is also part of the 
@@ -44,7 +48,7 @@ json resonse. The response container looks like the following.
 }
 ```
 
-### Server Urls
+#### Server Urls
 
 We have two environments for our API, a sandbox and a production environment. The sandbox environment can be used for 
 testing your integration and exploring the API. Some features might not be fully available in the sandbox but we try to 
@@ -60,7 +64,7 @@ The production environment is using `real money` and is available at:
 https://api.thebitcoincompany.com
 ```
 
-### Authenticated requests
+#### Authenticated requests
 
 Some API endpoints require authentication. In order to authenticate a request, you need to provide an access token in 
 the `Authorization` header of the request as a Bearer credential.
@@ -76,7 +80,7 @@ the refresh token, the `Authorization` header should contain the refresh token a
 Authorization: Bearer <refresh_token>
 ```
 
-## API endpoints by category
+### API endpoints by category
 - [Authentication](authentication)
 - [Account](account)
 - [Withdrawals](withdrawals)
