@@ -1,8 +1,10 @@
 # Embed
 
-There are two options for embedding the TBC app into your application. The first option is available to mobile app integrations only, and supports LNURL Auth and Auth 47 Paynym authentication methods. For this option, you will embed https://app.thebitcoincompany.com/giftcard inside of a web view in your mobile app.
+There are two options for embedding the TBC app into your application. 
 
-The second option is available for mobile and web apps, and overall it’s the easier option because it does not require your users to do any authentication. For this option, embed https://embed.thebitcoincompany.com/giftcard in a web view.
+The first option is more complicated and not our recommended option, but it does support authentication. This option is available to mobile app integrations only, and supports LNURL Auth and Auth 47 Paynym authentication methods. For this option, you will embed https://app.thebitcoincompany.com/giftcard inside of a web view in your mobile app. NOTE: As of Dec 2023, it appears that LN Auth authentication on iOS does not work in an embedded web view due to iOS App Store restrictions.
+
+The second option is our recommended option - it's available for mobile and web apps, and it's easier overall because it does not require your users to do any authentication. For this option, embed https://embed.thebitcoincompany.com/giftcard in a web view.
 
 ## Load Web View
 
