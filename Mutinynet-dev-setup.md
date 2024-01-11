@@ -34,6 +34,10 @@ Or in case of onChain funds paste the address into destination, select and amoun
 
 ### Channels
 
-I have already set up some in and outbound liquidity from our dev node to Mutiny lsp node so you should be set up for purchases and withdrawals from our dev environment. ATM withdrawals will only work via lightning as there are some static chain validations that prevent withdrawals outside of Mainnet. In addition to that the withdrawal queue is currently not active in dev.
+I have already set up some in and outbound liquidity from our dev node to Mutiny lsp node so you should be set up for purchases and withdrawals from our dev environment. 
+
+### On chain withdrawals
+
+ATM withdrawals will only work via lightning as there are some static chain validations that prevent withdrawals outside of Mainnet. In addition to that the withdrawal queue is currently not active in dev.
 
 
