@@ -777,7 +777,7 @@ needsToken: true
 
 Returns all the gift cards the user has purchased, sorted by the date descending
 
-Request: `GET <server-url>/user/gitftcards`
+Request: `GET <server-url>/user/giftcards`
 
 needsToken: true
 
