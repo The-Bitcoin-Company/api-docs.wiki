@@ -4,8 +4,11 @@
 
 ### Request
 
-To work with our API you first need to register an account and obtain an access token which is required to invoke 
-protected endpoints via your account. There are different means to create an account available which we'll cover in 
+To work with our API you first need to register an account and obtain an access token which is required to invoke protected endpoints via your account. 
+
+_**Note:** When registering an account (and logging in each time) you will be provided with both an access token and refresh token. Access tokens last for 1 hour, whereas refresh tokens last for 21 days. You can use your refresh token to generate a new access token ([detailed here](https://github.com/The-Bitcoin-Company/api-docs/wiki/authentication#refresh-access-token))._
+
+There are different means to create an account available which we'll cover in 
 later in this document. The following example shows how to register a new account using the `/auth/sign-up` endpoint.
 To register a new account, you need to send a `POST` request to the `/auth/sign-up` endpoint with the following 
 parameters.
