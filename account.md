@@ -1,7 +1,6 @@
 # User account management
 
-APIs that have to do with managing TBC users. All response examples are in json and the response container as described 
-in [home](home) is not included.
+APIs that have to do with managing TBC users. All response examples are in json and the response container as described in [home](home) is not included.
 
 ## Verify Username Availability
 Username are unique, this API allows you to check if a username is still available.
@@ -87,34 +86,6 @@ null
 - No user found with id $userId
 - User must have email confirmed to set profile pic
 
-## Change Password
-
-Request: `POST <server-url>/auth/change-password`
-
-needsToken: true
-
-### Parameters
-
-- oldPassword: String
-- newPassword: String
-
-### Response
-
-- result: Boolean - Should always be true
-
-**Example**
-```json
-true
-```
-
-### Potential Errors
-
-- Could not parse json to a ChangePasswordRequest
-- Old password and new password cannot be the same
-- No user found with id $userId
-- Password must be at least 8 characters
-- Current user password did not match
-
 ## Request Change Email
 
 Sends email with reset link. If the user clicks the link their email will be changed and confirmed.
@@ -139,77 +110,6 @@ null
 ### Potential Errors
 
 - Could not parse json to a RequestEmailCodeRequest
-
-## Request reset Password
-If a user has added an email to their account, they can request a password reset email.
-
-Request: `POST <server-url>/auth/request-reset-password`
-
-needsToken: false
-
-### Parameters
-
-- email: String
-
-### Response
-
-None
-
-**Example**
-```json
-null
-```
-
-### Potential Errors
-
-- Could not parse json to a RequestEmailCodeRequest
-
-## Reset Password
-If a user has received a password reset email, they can use the reset token to set a new password.
-
-Request: `POST <server-url>/auth/reset-password`
-
-needsToken: false
-
-### Parameters
-
-- resetToken: String - from user's email
-- password: String - user's new password
-
-### Response
-
-- accessToken: String
-- refreshToken: String
-- user: User
-
-User:
-
-- id: Number - user's id
-- username: String
-- emailConfirmed: Boolean
-- completedOnboarding: Boolean
-- balance: Number - In satoshis
-- pendingBalance: Number - In satoshis
-
-**Example**
-```json
-{
-  "accessToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2MWNkMGY3MWU2N2RiNzZlNjU0YTYxMGUiLCJzY29wZSI6IlVTRVJfUkVBRF9XUklURV9BTEwiLCJ1c2VybmFtZSI6IiJ9.rOzkj9GRxEZbLwFR0cRgUa_Cu3rp2b3BqGHYtf5sGbw0rCo7MdC-5hJwZYnAP8ATVrAaiiTbhsHap3127t-16Q",
-  "refreshToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI2MWNkMGY3MWU2N2RiNzZlNjU0YTYxMGUiLCJzY29wZSI6IlVTRVJfUkVBRF9XUklURV9BTEwiLCJ1c2VybmFtZSI6IiJ9.rOzkj9GRxEZbLwFR0cRgUa_Cu3rp2b3BqGHYtf5sGbw0rCo7MdC-5hJwZYnAP8ATVrAaiiTbhsHap3127t-16Q",
-  "user": {
-    "id": 6,
-    "username": "anon_314134",
-    "emailConfirmed": false,
-    "completedOnboarding": false,
-    "balance": 21000,
-    "pendingBalance": 0
-  }
-}
-```
-
-### Potential Errors
-
-- Could not parse json to a ResetPasswordRequest
 
 ## Lookup User
 Retrieves the current user's information.
@@ -792,8 +692,7 @@ None
 
 ### Response
 
-Object containing arrays of products. Each array is named by the provider, since we only support SVS at the time, this
-will be the only array.
+Object containing arrays of products. Each array is named by the provider, since we only support SVS at the time, this will be the only array.
 
 The SVS array will be of card objects containing:
 
@@ -941,4 +840,3 @@ Code:
 - Could not find order with given orderId
 - Order does not belong to current user
 - Order has not been completed
-
