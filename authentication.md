@@ -2,9 +2,9 @@
 
 To work with our API you first need to register an account and obtain an access token which is required to invoke protected endpoints via your account. 
 
-_**Note:** When registering an account (and logging in each time) you will be provided with both an access token and refresh token. Access tokens last for 1 hour, whereas refresh tokens last for 21 days. You can use your refresh token to generate both a new access token and refresh token._
+When registering an account (and logging in each time) you will be provided with both an access token and refresh token. Access tokens last for 1 hour, whereas refresh tokens last for 21 days. You can use your refresh token to generate both a new access token and refresh token.
 
-APIs for signing up (with email/password authentication), logging in, resetting password, and generating new access and refresh tokens are detailed [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Authentication).
+APIs for signing up and logging in (with email/password authentication), resetting password, and generating new access and refresh tokens are detailed [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Authentication).
 
 ## Different means to create an account (ie, not using email/password authentication)
 
