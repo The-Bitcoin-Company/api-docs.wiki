@@ -81,7 +81,7 @@ Authorization: Bearer <refresh_token>
 ```
 
 ### API endpoints by category
-- [Authentication](https://github.com/The-Bitcoin-Company/api-docs/wiki/account)
+- [Authentication](https://github.com/The-Bitcoin-Company/api-docs/wiki/authentication)
 - [Account](https://github.com/The-Bitcoin-Company/api-docs/wiki/account)
 - [Gift Cards](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Purchase)
 - [Withdrawals](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Withdrawal)
