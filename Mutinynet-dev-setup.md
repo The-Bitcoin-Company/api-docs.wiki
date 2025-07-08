@@ -1,43 +1,28 @@
 # Mutinynet
 
-Mutinynet is simply a BTC Signet (Testnet) that is shared and used by a number of companies for development purpose. One of those companies is Mutiny wallet which not just provides the network but also hosts a number of resources on top of that. Most importantly a fully working wallet and a faucet for test coins.
+Mutinynet is simply a Bitcoin Signet (Testnet) that is shared and used by a number of companies for development purposes.
 
-From now on our dev stage (http://api.dev.thebitcoincompany.com) is using the Mutiny Signet for the BTC and LND node.
+You can set up a free Mutinynet node via Voltage if you do not have one already.
+
+Our dev environment (http://api.dev.thebitcoincompany.com) exclusively uses Mutinynet Signet for both Bitcoin On-chain and Lightning Network.
+
+<br>
 
 ## Resource links
 
-* Wallet: https://signet-app.mutinywallet.com/
 * Faucet: https://faucet.mutinynet.com/
 * Mempool Explorer: https://mutinynet.com/
+* Wallet (examples): https://zeusln.com/  or  https://www.ridethelightning.info/
 
-## Setup a dev wallet for testing
+<br>
 
-### Create wallet
-When you open the signet wallet webpage above a fully working wallet is automatically created in the browser you are using (you can backup/restore if you want to use some other browser or move to a new device).
+## Setup a dev wallet and node for testing
 
-![image](https://github.com/The-Bitcoin-Company/api-docs/assets/440368/11dafeae-a2dd-4ea2-b88e-c1154eb6a178)
+1. Connect an LN wallet (eg, Zeus Wallet or RTL) to your Mutinynet node (note that you can set up a free Mutinynet node via Voltage if you don't have one already).
+2. Create a Lightning invoice on your Mutinynet wallet/node for an amount like 1-2m sats, then pay the invoice using the Mutinynet faucet: https://faucet.mutinynet.com (this will automatically set up a channel between your Mutinynet wallet node and the faucet node).
+3. Pay our sandbox invoice or test our sandbox withdrawals*.
+4. Optionally, you can set up channels between your Mutinynet node and ours (eg, our Clearnet node: 029fd9e50c7c3edfc439b6e4182ca2550c415139a2277be3fa52b6c1942984a15b@3.136.126.142:9735 and/or our Tor node: 0379742cb3ae9f356acc5617168162d36d237f0c1a55988defbb4444fde603cdb6@xhugcr7c6ijrlxebzjujyibhnbgf4hntjpkeni6ytonro2w7hkb6fcyd.onion:9735).
 
-### Add liquidity
-After creation the wallet is (obviously) empty but you can add liquidity via the faucet above with the following steps.
-
-1. Click receive in the wallet
-2. Enter sats amount you want to receive and continue
-3. On the qr code screen click choose format and select either onchain address or LN invoice (depending on what kind of liquidity you require)
-4. Click the qr code to copy the invoice or address
-5. Open the faucet page https://faucet.mutinynet.com/
-
-Now depending on the type of invoice you selected either paste into Bolt11 Payment Request and `Strike me now`: 
-![image](https://github.com/The-Bitcoin-Company/api-docs/assets/440368/0179df29-ccbd-4b92-a240-a1fad6d09ff4)
-
-Or in case of onChain funds paste the address into destination, select and amount and `Make it rain`:
-![image](https://github.com/The-Bitcoin-Company/api-docs/assets/440368/adc35b82-8b74-40db-a24b-4d5f1ce0e982)
-
-### Channels
-
-I have already set up some in and outbound liquidity from our dev node to Mutiny lsp node so you should be set up for purchases and withdrawals from our dev environment. 
-
-### On chain withdrawals
-
-ATM withdrawals will only work via lightning as there are some static chain validations that prevent withdrawals outside of Mainnet. In addition to that the withdrawal queue is currently not active in dev.
+_* On-chain withdrawals: Currently, withdrawals from our dev server apps will only work via Lightning, as we have some static On-chain validations that prevent withdrawals outside of Mainnet. Additionally, our On-chain withdrawal queue is currently not active in our dev environment._
 
 
