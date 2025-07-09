@@ -1,13 +1,12 @@
-# TBC Integration Documentation
+# TBC Gift Card Integration Documentation
 
-TBC provides 2 main ways to integrate. If you would like to embed our UI in your own application, check out the [Embed docs](embed). If you would like to utilize our API, continue to the API docs below.
+TBC provides 2 main ways to integrate our gift cards. If you would like to embed our UI in your own application, check out the [Embed docs](embed). If you would like to utilize our API, continue to the API docs below.
 
-## TBC API Documentation
+## TBC Gift Card API Documentation
 
-Welcome to The Bitcoin Company API documentation! Here you will find all the information you need to integrate our API 
+Welcome to The Bitcoin Company API documentation! Here you will find all the information you need to integrate our gift card API 
 into your application and leverage our services. Our API provides a comprehensive set of endpoints that allow you to buy 
-gift-cards and prepaid-cards or register your fiat bank account for card linked offers use our affiliate partner links 
-to earn Sats back on your purchases and travel expenses.
+gift cards and prepaid cards.
 
 To work with our API you first need to register an account and obtain an access token which can be used to invoke 
 protected endpoints via your account. Once you have your API key, you can start exploring our API endpoints and making 
@@ -48,7 +47,7 @@ json resonse. The response container looks like the following.
 }
 ```
 
-#### Server Urls
+#### Server URLs
 
 We have two environments for our API, a sandbox and a production environment. The sandbox environment can be used for 
 testing your integration and exploring the API. Some features might not be fully available in the sandbox but we try to 
