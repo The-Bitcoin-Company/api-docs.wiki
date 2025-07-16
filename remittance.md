@@ -2,9 +2,11 @@
 
 Note that this standalone Wiki page is about our Remittance APIs. If you are looking for our documentation regarding our gift cards and prepaid cards, then please see the separate Wiki pages [here](https://github.com/The-Bitcoin-Company/api-docs/wiki).
 
+<br>
+
 ## Remittance API Documentation
 
-### Remittance
+### Remittance Endpoints
 In terms of **Remittance**, our API docs are [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance). The main endpoints you will use are:
 - [getting a list of the payout currencies available to your organization](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/supportedLud22CurrenciesRoute)
 - [getting a list of payout methods available for a specific currency](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/supportedLud22PayoutOptionsRoute)
@@ -13,7 +15,7 @@ In terms of **Remittance**, our API docs are [here](https://api.dev.thebitcoinco
 - [getting a refund for a failed remittance](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/refundLud22InvoiceRoute)
 - [creating a report for your organization's remittance activity](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/remittanceReportRoute)
 
-### Organization
+### Organization Endpoints
 We also have some in-development **Organization Management** endpoints documented [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization). The main Organization endpoints you will use are simply:
 - [creating your organization's API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/createApiCredentialsRoute)
 - [deleting your organization's API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteApiCredentialsRoute)
@@ -27,12 +29,34 @@ Note that the Organization endpoints are a work-in-progress and not necessary to
 
 <br>
 
-## Sandbox - Gaining Access and Initial Setup
+## Sandbox
+
+### Sandbox - Gaining Access and Initial Setup
 
 If you would like access to our remittance sandbox environment, then the steps are:
 
-1. A representative of your organization must sign up a sandbox account [here](https://app.dev.thebitcoincompany.com/signup) (note that you won't need to use this web app moving forward - this is just an easy way to sign up an account).
+1. A representative of your organization must [sign up a sandbox account](https://app.dev.thebitcoincompany.com/signup) (note that you won't need to use this web app moving forward - this is just an easy way to sign up an account).
 2. Let us know the email used to sign up to our sandbox and we will then add the account to a remittance organization we create in your entity name.
 3. We will share the initial API credentials (ie, API Key + API Secret) and the Webhook PSK for your remittance organization so you can begin using our sandbox endpoints.
 4. For good security practice, you should [create new API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/createApiCredentialsRoute) and [delete the old/initial API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteApiCredentialsRoute) for your organization.
 5. Optionally, you can set a [default callback URL for webhook notifications](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/subscribeWebhookRoute) for your organization, although you can alternatively submit the callback URL individually at the time of each invoice creation too.
+
+<br>
+
+### Sandbox - Testing Payments (Pay-ins and Pay-outs)
+
+For BRL pay-outs, you can use the following sandbox Pix Key to send to: `1a717532-2ae7-4b11-b1bd-2ff5559f4d52`
+
+For MXN pay-outs, there is no specific sandbox CLABE to send to, although a fictitious CLABE with valid formatting is: `002010222222222225`
+
+In terms of paying the Lightning invoices generated in our sandbox, there are two options:
+
+1. Settle the sandbox invoice using our [invoice settle endpoint](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/settleLud22InvoiceRoute).
+2. Pay the invoice via a Lightning wallet connected to your Mutinynet node. To set up a Mutinyney Lightning wallet and node, follow the instructions below:
+
+- Connect an Lightning wallet (eg, Zeus Wallet or RideTheLightning) to your Mutinynet node. You can set up a free Mutinynet node via [Voltage](https://voltage.cloud] if you don't have one already.
+- Create a Lightning invoice on your Mutinynet wallet for an amount like 1-2m sats, then pay the invoice using the [Mutinynet Faucet](https://faucet.mutinynet.com) - this will automatically set up a channel between your Mutinynet node and the faucet node.
+- Pay our sandbox Lightning invoice.
+- Optionally, you can set up channels between your Mutinynet node and ours (eg, our **Clearnet node**: `029fd9e50c7c3edfc439b6e4182ca2550c415139a2277be3fa52b6c1942984a15b@3.136.126.142:9735` and/or our **Tor node**: `0379742cb3ae9f356acc5617168162d36d237f0c1a55988defbb4444fde603cdb6@xhugcr7c6ijrlxebzjujyibhnbgf4hntjpkeni6ytonro2w7hkb6fcyd.onion:9375`
+
+Note that we currently do not have sandbox infrastructure that allows you to force a transaction failure. We will add this in future though.
