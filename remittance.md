@@ -54,7 +54,7 @@ In terms of paying the Lightning invoices generated in our sandbox, there are tw
 1. Settle the sandbox invoice using our [invoice settle endpoint](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/settleLud22InvoiceRoute).
 2. Pay the invoice via a Lightning wallet connected to your Mutinynet node. To set up a Mutinyney Lightning wallet and node, follow the instructions below:
 
-- Connect an Lightning wallet (eg, Zeus Wallet or RideTheLightning) to your Mutinynet node. You can set up a free Mutinynet node via [Voltage](https://voltage.cloud] if you don't have one already.
+- Connect a Lightning wallet (eg, Zeus or RideTheLightning) to your Mutinynet node. You can set up a free Mutinynet node via [Voltage](https://voltage.cloud) if you don't have one.
 - Create a Lightning invoice on your Mutinynet wallet for an amount like 1-2m sats, then pay the invoice using the [Mutinynet Faucet](https://faucet.mutinynet.com) - this will automatically set up a channel between your Mutinynet node and the faucet node.
 - Pay our sandbox Lightning invoice.
 - Optionally, you can set up channels between your Mutinynet node and ours (eg, our **Clearnet node**: `029fd9e50c7c3edfc439b6e4182ca2550c415139a2277be3fa52b6c1942984a15b@3.136.126.142:9735` and/or our **Tor node**: `0379742cb3ae9f356acc5617168162d36d237f0c1a55988defbb4444fde603cdb6@xhugcr7c6ijrlxebzjujyibhnbgf4hntjpkeni6ytonro2w7hkb6fcyd.onion:9375`
