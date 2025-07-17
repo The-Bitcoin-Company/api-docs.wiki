@@ -7,7 +7,7 @@ This is a standalone Wiki page about our Remittance APIs. If you are looking for
 ## Remittance API Documentation
 
 ### Remittance Endpoints
-In terms of **Remittance**, our API docs are [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance). The main endpoints you will use are:
+In terms of **Remittance** endpoints, our API docs are [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance). The main endpoints you will use are:
 - [getting a list of the payout currencies available to your organization](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/supportedLud22CurrenciesRoute)
 - [getting a list of payout methods available for a specific currency](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/supportedLud22PayoutOptionsRoute)
 - [creating a remittance invoice](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/createLud22InvoiceRoute)
@@ -16,11 +16,11 @@ In terms of **Remittance**, our API docs are [here](https://api.dev.thebitcoinco
 - [creating a report for your organization's remittance activity](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/remittanceReportRoute)
 
 ### Organization Endpoints
-We also have some in-development **Organization Management** endpoints documented [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization). The main Organization endpoints you will use are simply:
+We also have some in-development **Organization Management** endpoints documented [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization). The main endpoints you will use are:
 - [creating your organization's API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/createApiCredentialsRoute)
 - [deleting your organization's API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteApiCredentialsRoute)
 
-You will see other Organization endpoints exist regarding:
+Less frequently used Organization endpoints are:
 - [creating/updating organization users](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/upsertOrganizationUserRoute)
 - [deleting organization users](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteOrganizationUserRoute)
 - [creating a spread account](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/upsertOrganizationSpreadAccountRoute) (ie, used if you do not already collect a spread/fee via your own platform)
