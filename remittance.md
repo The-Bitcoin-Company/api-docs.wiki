@@ -29,7 +29,7 @@ Note that the Organization endpoints are a work-in-progress and not necessary to
 
 <br>
 
-## Sandbox
+## Sandbox Environment
 
 ### Sandbox - Gaining Access and Initial Setup
 
@@ -38,7 +38,7 @@ If you would like access to our remittance sandbox environment, then the steps a
 1. A representative of your organization must [sign up a sandbox account](https://app.dev.thebitcoincompany.com/signup) (note that you won't need to use this web app moving forward - this is just an easy way to sign up an account).
 2. Let us know the email used to sign up to our sandbox and we will then add the account to a remittance organization we create in your entity name.
 3. We will share the initial API credentials (ie, API Key + API Secret) and the Webhook PSK for your remittance organization so you can begin using our sandbox endpoints.
-4. For good security practice, you should [create new API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/createApiCredentialsRoute) and [delete the old/initial API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteApiCredentialsRoute) for your organization.
+4. For good security practice, you should [create new API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/createApiCredentialsRoute) and [delete the old/initial API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteApiCredentialsRoute) for your organization. Just be mindful the API Secret will only display once when you first generate it, so be sure to record it somewhere!
 5. Optionally, you can set a [default callback URL for webhook notifications](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/subscribeWebhookRoute) for your organization, although you can alternatively submit the callback URL individually at the time of each invoice creation too.
 
 <br>
@@ -60,3 +60,18 @@ In terms of paying the Lightning invoices generated in our sandbox, there are tw
 - Optionally, you can set up channels between your Mutinynet node and ours (eg, our **Clearnet node**: `029fd9e50c7c3edfc439b6e4182ca2550c415139a2277be3fa52b6c1942984a15b@3.136.126.142:9735` and/or our **Tor node**: `0379742cb3ae9f356acc5617168162d36d237f0c1a55988defbb4444fde603cdb6@xhugcr7c6ijrlxebzjujyibhnbgf4hntjpkeni6ytonro2w7hkb6fcyd.onion:9375`
 
 Note that we currently do not have sandbox infrastructure that allows you to force a transaction failure. We will add this in future though.
+
+<br>
+
+## Production Environment
+
+### Production - Gaining Access
+
+If you would like access to our remittance production environment, then the steps are:
+
+1. Complete our KYB process and sign our commercial Agreement. Reach out to your main TBC contact or email us at support@thebitcoincompany.com to start that process.
+2. A representative of your organization must [sign up a production account](https://app.thebitcoincompany.com/signup) (note that you won't need to use this web app moving forward - this is just an easy way to sign up an account).
+3. Let us know the email used to sign up to our production environment and we will then add the account to a remittance organization we create in your entity name.
+4. We will share the initial API credentials (ie, API Key + API Secret) and the Webhook PSK for your remittance organization so you can begin using our production endpoints.
+5. For good security practice, you should [create new API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/createApiCredentialsRoute) and [delete the old/initial API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteApiCredentialsRoute) for your organization. Just be mindful the API Secret will only display once when you first generate it, so be sure to record it somewhere!
+6. Optionally, you can set a [default callback URL for webhook notifications](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/subscribeWebhookRoute) for your organization, although you can alternatively submit the callback URL individually at the time of each invoice creation too.
