@@ -65,7 +65,7 @@ Note that we currently do not have sandbox infrastructure that allows you to for
 
 ## Production Environment
 
-### Production - Gaining Access
+### Production - Gaining Access and Initial Setup
 
 If you would like access to our remittance production environment, then the steps are:
 
