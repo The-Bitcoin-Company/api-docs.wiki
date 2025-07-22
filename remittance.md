@@ -115,3 +115,37 @@ We can increase the sending limits for your organization and your users if neede
 <br>
 
 In summary, we will monitor and enforce the aforementioned limits on your organization's per transaction and monthly sent volume, as well as for each recipient's per transaction and monthly received volume. On the other hand, **you must monitor your individual users (and enforce the appropriate limits) in terms of their per transaction and monthly sent volume!**
+
+<br>
+
+## General FAQs
+
+### General - Webhook Status Updates
+
+You can set a [default callback URL for all webhook notifications](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/subscribeWebhookRoute). Alternatively, you can set a callback URL at the time of [creating a remittance invoice](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/createLud22InvoiceRoute).
+
+We send up to 3 webhook status updates for a remittance transaction. The event triggers and statuses sent are:
+
+1. After we receive your LN payment: 
+    1. paymentStatus: success
+    2. payoutStatus: pending
+
+2. After we complete (or fail to complete) the remittance payout:
+    1. paymentStatus: success
+    2. payoutStatus: success or failed (+ refund URL if failed)
+
+3. If a transaction fails after it succeeds (eg, the receiving bank returns the remittance payout):
+    1. paymentStatus: success
+    2. payoutStatus: failed (+ refund URL)
+
+We will send each webhook status update up to 12 times (using an exponential backoff, taking up to 72 hours for all 12 attempts) or until we receive a 200 response from your receiving endpoint.
+
+Note that you can also use our [invoice endpoint](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/getInvoiceRoute) to query a specific invoice ID to verify the payment and payout statuses.
+
+In regards to the specific webhook payload, this can be found in the Schemas section of our [API docs](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance) under "LUD22WebhookPayload". See the image below.
+
+<img width="738" height="415" alt="image" src="https://github.com/user-attachments/assets/5643d26c-c357-41a8-804b-c1139b730cb8" />
+
+<br><br>
+
+### General - Failed Remittance Payouts
