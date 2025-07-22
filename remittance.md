@@ -40,7 +40,7 @@ If you would like access to our remittance sandbox environment, then the steps a
 1. A representative of your organization must [sign up a sandbox account](https://app.dev.thebitcoincompany.com/signup) (note that you will not need to use this web app moving forward - this is just an easy way to sign up an account).
 2. Let us know the email used to sign up to our sandbox and we will then add the account to a remittance organization we create in your entity name.
 3. We will share the initial API credentials (ie, API Key + API Secret) and the Webhook PSK for your remittance organization so you can begin using our sandbox endpoints.
-4. For good security practice, you should [create new API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/createApiCredentialsRoute) and [delete the old/initial API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteApiCredentialsRoute) for your organization. Just be mindful the API Secret will only display once when you first generate it, so be sure to record it somewhere!
+4. For good security practice, you should [create new API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/createApiCredentialsRoute) and [delete the old/initial API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteApiCredentialsRoute) for your organization. Just be mindful the API Secret will only display once when you first generate it, so be sure to record it!
 5. Optionally, you can set a [default callback URL for webhook notifications](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/subscribeWebhookRoute) for your organization, although you can alternatively submit the callback URL individually at the time of each invoice creation too.
 
 <br>
@@ -59,7 +59,9 @@ In terms of paying the Lightning invoices generated in our sandbox, there are tw
 - Connect a Lightning wallet (eg, Zeus or RideTheLightning) to your Mutinynet node. You can set up a free Mutinynet node via [Voltage](https://voltage.cloud) if you do not have one.
 - Create a Lightning invoice on your Mutinynet wallet for an amount like 1-2m sats, then pay the invoice using the [Mutinynet Faucet](https://faucet.mutinynet.com) - this will automatically set up a channel between your Mutinynet node and the faucet node.
 - Pay our sandbox Lightning invoice.
-- Optionally, you can set up channels between your Mutinynet node and ours (eg, our **Clearnet node**: `029fd9e50c7c3edfc439b6e4182ca2550c415139a2277be3fa52b6c1942984a15b@3.136.126.142:9735` and/or our **Tor node**: `0379742cb3ae9f356acc5617168162d36d237f0c1a55988defbb4444fde603cdb6@xhugcr7c6ijrlxebzjujyibhnbgf4hntjpkeni6ytonro2w7hkb6fcyd.onion:9375`
+- Optionally, you can set up channels between your Mutinynet node and ours:
+    - **TBC Clearnet node**: `029fd9e50c7c3edfc439b6e4182ca2550c415139a2277be3fa52b6c1942984a15b@3.136.126.142:9735`
+    - **TBC Tor node**: `0379742cb3ae9f356acc5617168162d36d237f0c1a55988defbb4444fde603cdb6@xhugcr7c6ijrlxebzjujyibhnbgf4hntjpkeni6ytonro2w7hkb6fcyd.onion:9375`
 
 Note that we currently do not have sandbox infrastructure that allows you to force a transaction failure. We will add this in future though.
 
@@ -75,7 +77,7 @@ If you would like access to our remittance production environment, then the step
 2. A representative of your organization must [sign up a production account](https://app.thebitcoincompany.com/signup) (note that you will not need to use this web app moving forward - this is just an easy way to sign up an account).
 3. Let us know the email used to sign up to our production environment and we will then add the account to a remittance organization we create in your entity name.
 4. We will share the initial API credentials (ie, API Key + API Secret) and the Webhook PSK for your remittance organization so you can begin using our production endpoints.
-5. For good security practice, you should [create new API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/createApiCredentialsRoute) and [delete the old/initial API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteApiCredentialsRoute) for your organization. Just be mindful the API Secret will only display once when you first generate it, so be sure to record it somewhere!
+5. For good security practice, you should [create new API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/createApiCredentialsRoute) and [delete the old/initial API credentials](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteApiCredentialsRoute) for your organization. Just be mindful the API Secret will only display once when you first generate it, so be sure to record it!
 6. Optionally, you can set a [default callback URL for webhook notifications](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/subscribeWebhookRoute) for your organization, although you can alternatively submit the callback URL individually at the time of each invoice creation too.
 
 <br>
@@ -98,7 +100,7 @@ You can find more detail about our KYB/KYC requirements and the corresponding pe
 
 **You must monitor your users sending amounts to ensure they conform to the appropriate limit at all times (ie, Level 1 by default)!** We do not know which of your users is sending how much - we can only see your overall organization sending amounts. We will manually enforce your organization sending limit to Level 2 by default, unless you have KYB'd your organization to a higher level.
 
-We can increase the sending limits for your organization and your users if needed (eg, moving your organization to Level 3 and/or your users to Level 2 or 3), but this will require further KYB/KYC in line with the above table. Please contact us if you would like to request this.
+We can increase the sending limits for your organization and your users if needed (eg, moving your organization to Level 3 and/or your users to Level 2 or 3), but this will require further KYB/KYC in line with the above table. Contact us if you would like to request this.
 
 <br>
 
@@ -110,7 +112,7 @@ We can increase the sending limits for your organization and your users if neede
 | 2 | Up to $49,999 per tx and/or $99,999 per month | Recipient Name & Physical address |
 | 3 | Unlimited: >49,999 per tx and/or >$99,999 per month | Recipient Name, Physical address, DOB, SSN-equivalent, and Govt-issued ID |
 
-**Regarding recipients:** we enforce Level 1 limits on recipients by default, specifically on their account number (eg, CLABE or PixKey). This is a hardcoded limit. We may allow certain recipients to be moved to higher limits (eg, to Level 2 or 3), but this will require further KYB/KYC in line with the above table. Please contact us if you would like to request this.
+**Regarding recipients:** we enforce Level 1 limits on recipients by default, specifically on their account number (eg, CLABE or PixKey). This is a hardcoded limit. We may allow certain recipients to be moved to higher limits (eg, to Level 2 or 3), but this will require further KYB/KYC in line with the above table. Contact us if you would like to request this.
 
 <br>
 
@@ -140,7 +142,7 @@ We send up to 3 webhook status updates for a remittance transaction. The event t
 
 We will send each webhook status update up to 12 times (using an exponential backoff, taking up to 72 hours for all 12 attempts) or until we receive a 200 response from your receiving endpoint.
 
-Note that you can also use our [invoice endpoint](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/getInvoiceRoute) to query a specific invoice ID to verify the payment and payout statuses.
+Note that you can also use our [invoice endpoint](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/getInvoiceRoute) to query an invoice ID to verify the payment and payout statuses.
 
 In regards to the specific webhook payload, this can be found in the Schemas section of our [API docs](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance) under "LUD22WebhookPayload". See the image below.
 
