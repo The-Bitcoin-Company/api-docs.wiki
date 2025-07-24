@@ -151,3 +151,9 @@ In regards to the specific webhook payload, this can be found in the Schemas sec
 <br><br>
 
 ### General - Failed Remittance Payouts
+
+If a remittance payout fails due to an insurmountable issue (eg, the recipient account details are incorrect or the recipient is over their bank account limit), then we immediately mark the transaction as failed and refundable, and we send a failed webhook status update accordingly. Refunds for failed transactions can be claimed via our [refund endpoint](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/refundLud22InvoiceRoute).
+
+If a remittance payout fails due to a potentially temporary issue (eg, upstream service provider downtime), then we keep the transaction marked as pending and retry the transaction up to 10 times with an exponential backoff (taking up to 24 hours to complete all 10 tries). If we are still unable to complete the payout after all attempts, then we mark the transaction as failed and refundable, and we send a failed webhook status update at that point. Refunds for such transactions can also be claimed via our [refund endpoint](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance/refundLud22InvoiceRoute) once their state moves from pending to failed and refundable.
+
+<br>
