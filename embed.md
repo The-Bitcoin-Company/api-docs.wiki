@@ -2,15 +2,17 @@
 
 There are two options for embedding the TBC Gift Card app into your application. 
 
-The first option is more complicated and not our recommended option, but it does support authentication. This option is available to mobile app integrations only, and supports email/password, LNURL Auth, and Auth 47 Paynym authentication methods. For this option, you will embed https://app.thebitcoincompany.com/giftcard inside of a web view in your mobile app. NOTE: As of Dec 2023, it appears that LN Auth authentication on iOS does not work in an embedded web view due to iOS App Store restrictions.
+The first option is more complicated and not our recommended option, but it does support user authentication. This option is available to mobile app integrations only, and it supports email/password, LNURL Auth, and Auth 47 Paynym authentication methods. For this option, you will embed https://app.thebitcoincompany.com/giftcard inside of a WebView in your mobile app.
 
-The second option is our recommended option - it's available for mobile and web apps, and it's easier overall because it does not require your users to do any authentication. For this option, embed https://embed.thebitcoincompany.com/giftcard in a web view.
+**NOTE:** As of Dec 2023, it appears that LN Auth authentication on iOS does not work in an embedded WebView due to iOS App Store restrictions.
 
-## Load Web View
+The second option is our recommended option - it's available for both mobile and web apps, and it's easier overall because it does not require your users to do any authentication. For this option, embed https://embed.thebitcoincompany.com/giftcard in an iFrame or WebView.
 
-Load https://app.thebitcoincompany.com/giftcard or https://embed.thebitcoincompany.com/giftcard in a web view.
+## Load iFrame or WebView
 
-If you want users to be attributed with your referral code, use https://app.thebitcoincompany.com/giftcard?ref=code or https://embed.thebitcoincompany.com/giftcard?ref=code , where code is your TBC referral code.
+Load https://app.thebitcoincompany.com/giftcard in a WebView or https://embed.thebitcoincompany.com/giftcard in an iFrame or WebView.
+
+If you want users to be attributed with your referral code, use https://app.thebitcoincompany.com/giftcard?ref=code or https://embed.thebitcoincompany.com/giftcard?ref=code (where `code` is your TBC referral code).
 
 ## Authentication
 
