@@ -152,7 +152,7 @@ User:
 <br>
 
 ### Upgrade Anonymous User
-An existing anonymous user can be upgraded to a full user by providing some additional information. This is done by calling the `/users upgrade-anon` endpoint. This endpoint requires an email and password to be provided in the request and the anonymous user token to be provided in the `Authorization` header.
+An existing anonymous user can be upgraded to a full user by providing some additional information. This is done by calling the `/users/upgrade-anon` endpoint. This endpoint requires an email and password to be provided in the request and the anonymous user token to be provided in the `Authorization` header.
 
 **Request:** `POST <server-url>/users/upgrade-anon`
 
