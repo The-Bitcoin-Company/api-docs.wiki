@@ -1,17 +1,60 @@
 # Authentication
 
-To work with our API you first need to register an account and obtain an access token which is required to invoke protected endpoints via your account. 
+To work with most of our APIs you first need to register an account and obtain an access token which is required to invoke protected endpoints via your account. 
 
 When registering an account (and logging in each time) you will be provided with both an access token and refresh token. Access tokens last for 1 hour, whereas refresh tokens last for 21 days. You can use your refresh token to generate both a new access token and refresh token.
 
 APIs for signing up and logging in (with email/password authentication), resetting password, and generating new access and refresh tokens are detailed [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Authentication).
 
-## Different means to create an account (ie, not using email/password authentication)
+<br>
+
+## Anonymous Accounts (ie, accounts without email/password authentication)
+
+### Anonymous Account Purchasing (With Automatic Account Creation)
+
+If you want to purchase via an anonymous account without initially setting up the account, then this can be done on the fly using our [anon purchase endpoint](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Purchase/anonPurchaseRoutes). Using this endpoint will automatically set up an anonymous account on first use (and will reuse existing anonymous accounts set up via this endpoint on future uses). This endpoint ignores token headers and simply uses the delivery email as the key account identifier (this means no access token is required). 
+
+When using this anon purchase endpoint, a referral code can be optionally set on first use (by including it as a URL param - eg, `/giftcards/purchase/anon/bitcoin?referralCode=code`). Note that the referral code will never update in subsequent uses of the same delivery email (ie, you can only set one referral code per delivery email and this cannot be reset).
+
+Anonymous accounts set up via this anon purchase endpoint are distinctly separate from accounts set up via other account creation methods (eg, via the [/auth/sign-up-anon](https://github.com/The-Bitcoin-Company/api-docs/wiki/authentication/_edit#sign-up-anonymous-user) or [/auth/sign-up](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Authentication/createUser) endpoints).
+
+Please be mindful that when using this anon purchase endpoint, the product (eg, claim code or claim link) will be delivered by email.
+
+**Note that there is an [alternative method to creating an anonymous account](https://github.com/The-Bitcoin-Company/api-docs/wiki/authentication/_edit#sign-up-anonymous-user) detailed below.**
+
+<br>
+
+You call this anon purchase endpoint as follows:
+
+```
+POST {{host}}/giftcards/purchase/anon/bitcoin?referralCode=code
+Content-Type: application/json
+Accept: application/json
+
+{
+  "productId":"GiftCard_49d2dc07acd9",
+  "cardValue":10,
+  "quantity":1,
+  "giftPersonalization": {
+    "email": "test@mogl.com",
+    "to": "Alice",
+    "from": "Bob"
+  }
+}
+```
+
+<br>
 
 ### Sign Up Anonymous User
-An anonymous user can be created by calling the `/auth/sign-up-anon` endpoint. This endpoint does not require any data to be provided in the request body. The response will contain a recovery token in addition to the access and refresh tokens. The recovery token can be used to sign in to the account later on.
+An anonymous user can also be created by calling the `/auth/sign-up-anon` endpoint. This endpoint does not require an access token nor any data to be provided in the request body. However, when first calling this endpoint, you can optionally include a referralCode as a URL parameter (eg, `/auth/sign-up-anon?referralCode=code`).
 
-Request: `GET <server-url>/auth/sign-up-anon`
+The server response will contain a recovery token, in addition to access and refresh tokens. The recovery token can be used to [sign in to the account](https://github.com/The-Bitcoin-Company/api-docs/wiki/authentication/_edit#login-anonymous-user). The access token can be used to access our range of account-based gift card endpoints, eg, [purchasing gift cards](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Purchase), [withdrawing rewards](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Withdrawal), and [account management](https://github.com/The-Bitcoin-Company/api-docs/wiki/account). Additionally, you can optionally [upgrade an anonymous user account](https://github.com/The-Bitcoin-Company/api-docs/wiki/authentication/_edit#upgrade-anonymous-user) to have an email/password authentication method.
+
+**Note that there is an [alternative method to creating an anonymous account](https://github.com/The-Bitcoin-Company/api-docs/wiki/authentication/_edit#anonymous-account-purchasing-with-automatic-account-creation) detailed above.**
+
+<br>
+
+Request: `GET <server-url>/auth/sign-up-anon` or `GET <server-url>/auth/sign-up-anon?referralCode=code`
 
 needsToken: false
 
@@ -57,56 +100,11 @@ User:
 #### Potential Errors
 None
 
-### Upgrade Anonymous User
-An existing anonymous user can be upgraded to a full user by providing some additional information. This is done by calling the `/users upgrade-anon` endpoint. This endpoint requires an email and password to be provided in the request and the anon user token to be provided in the `Authorization` header.
+<br>
 
-Request: `POST <server-url>/users/upgrade-anon`
+### Login Anonymous User
 
-needsToken: true
-
-#### Parameters
-
-- email: String
-- password: String
-
-#### Response
-
-- id: Number - user's id
-- username: String
-- emailConfirmed: Boolean
-- completedOnboarding: Boolean
-- referralCode: String
-- balance: Number - In satoshis
-- pendingBalance: Number - In satoshis
-
-**Example**
-
-```json
-{
-  "id": 1,
-  "username": "anon_314134",
-  "emailConfirmed": false,
-  "completedOnboarding": false,
-  "referralCode": "AX4282",
-  "balance": 0,
-  "pendingBalance": 0
-}
-```
-
-#### Potential Errors
-
-- Could not parse json to a UpgradeAnonUserRequest
-- User is not an anon user
-- Invalid auth token
-- Missing auth token
-
----
-
-## Login to different account types
-
-### Login Anon User
-
-Path: POST `/auth/login-anon`
+Request: `POST <server-url>/auth/login-anon`
 
 needsToken: false
 
@@ -150,3 +148,48 @@ User:
 
 - Could not parse json to a LoginAnonUserRequest
 - No user found with given recovery token
+
+<br>
+
+### Upgrade Anonymous User
+An existing anonymous user can be upgraded to a full user by providing some additional information. This is done by calling the `/users upgrade-anon` endpoint. This endpoint requires an email and password to be provided in the request and the anonymous user token to be provided in the `Authorization` header.
+
+Request: `POST <server-url>/users/upgrade-anon`
+
+needsToken: true
+
+#### Parameters
+
+- email: String
+- password: String
+
+#### Response
+
+- id: Number - user's id
+- username: String
+- emailConfirmed: Boolean
+- completedOnboarding: Boolean
+- referralCode: String
+- balance: Number - In satoshis
+- pendingBalance: Number - In satoshis
+
+**Example**
+
+```json
+{
+  "id": 1,
+  "username": "anon_314134",
+  "emailConfirmed": false,
+  "completedOnboarding": false,
+  "referralCode": "AX4282",
+  "balance": 0,
+  "pendingBalance": 0
+}
+```
+
+#### Potential Errors
+
+- Could not parse json to a UpgradeAnonUserRequest
+- User is not an anon user
+- Invalid auth token
+- Missing auth token
