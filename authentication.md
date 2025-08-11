@@ -74,7 +74,6 @@ User:
 - username: String
 - emailConfirmed: Boolean
 - completedOnboarding: Boolean
-- referralCode: String
 - balance: Number - In satoshis
 - pendingBalance: Number - In satoshis
 
@@ -90,7 +89,6 @@ User:
     "username": "anon_314134",
     "emailConfirmed": false,
     "completedOnboarding": false,
-    "referralCode": "AX4282",
     "balance": 0,
     "pendingBalance": 0
   }
