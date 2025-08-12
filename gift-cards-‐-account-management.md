@@ -1,115 +1,8 @@
-# User account management
+# Gift Cards - User Account Management
 
-APIs that have to do with managing TBC users. All response examples are in json and the response container as described in [home](home) is not included.
+These API endpoints relate to managing an existing user account. All response examples are in JSON and the response container as described in [home](https://github.com/The-Bitcoin-Company/api-docs/wiki/home) is not included.
 
-## Verify Username Availability
-Username are unique, this API allows you to check if a username is still available.
-
-Request: `POST <server-url>/auth/username/verify`
-
-needsToken: false
-
-### Parameters
-
-- username: String
-
-### Response
-
-- result: Boolean
-
-**Example**
-
-```json
-true
-```
-
-### Potential Errors
-
-None
-
-## Set Username
-Allows a user to set their username. This will result in an error if the username is already taken.
-
-Request: `POST <server-url>/users/set-username`
-
-needsToken: true
-
-### Parameters
-
-- username: String
-
-### Response
-
-- result: Number - The user's TBC id
-
-**Example**
-```json
-1
-```
-
-### Potential Errors
-
-- Could not parse json to a SetUsernameRequest
-- Username is already taken
-- No user found with id $userId
-- User must have email confirmed to set username
-- Invalid username: Username too short
-- Invalid username: Username too long
-- Invalid username: Username contains invalid character
-- Invalid username: Username must start with a letter
-- Invalid username: Illegal username
-- Invalid username: Username contains illegal string
-
-## Set Profile Picture
-Allows a user to set their profile picture as a link to an image.
-
-Request: `POST <server-url>/users/set-profile-pic`
-
-needsToken: true
-
-### Parameters
-
-- link: String - URL to profile picture
-
-### Response
-
-null
-
-**Example**
-```json
-null
-```
-
-### Potential Errors
-
-- Could not parse json to a SetProfilePicRequest
-- No user found with id $userId
-- User must have email confirmed to set profile pic
-
-## Request Change Email
-
-Sends email with reset link. If the user clicks the link their email will be changed and confirmed.
-
-Request: `POST <server-url>/users/request-change-email`
-
-needsToken: true
-
-### Parameters
-
-- email: String
-
-### Response
-
-None
-
-**Example**
-```json
-null
-```
-
-### Potential Errors
-
-- Could not parse json to a RequestEmailCodeRequest
+<br> 
 
 ## Lookup User
 Retrieves the current user's information.
@@ -150,73 +43,9 @@ None
 - Missing auth token
 - Could not find user - this shouldn't be possible if you have a valid token
 
-## Request Email Code
-Allows a user to confirm their email address by sending them an email with a confirmation code.
+<br> 
 
-Request: `POST <server-url>/users/request-email-code`
-
-needsToken: true
-
-### Parameters
-
-- email: String
-
-### Response
-
-Null
-
-**Example**
-```json
-null
-```
-
-### Potential Errors
-
-- Could not parse json to a DeliveryAddress
-- Email already confirmed
-- Email does not match user's email
-
-## Referral Activity
-
-Request: `GET <server-url>/users/referral-activity`
-
-needsToken: true
-
-### Parameters
-
-None
-
-### Response
-
-- result: Array[ReferralBonus]
-
-
-ReferralBonus:
-
-- id: Number
-- date: Number
-- amount: Number - in satoshis
-- bonusType: String - [NewUser, SignUpBonus, PurchasedGiftCardBonus]
-
-**Example**
-```json
-[
-  {
-    "id": 2,
-    "date": 1643748792,
-    "amount": 1000,
-    "activityType": "SignUpBonus"
-  },
-  {
-    "id": 1,
-    "date": 1643700000,
-    "amount": 0,
-    "activityType": "NewUser"
-  }
-]
-```
-
-## User Activity
+## Get User Activity
 
 Request: `GET <server-url>/users/activity`
 
@@ -335,347 +164,11 @@ Code:
 ]
 ```
 
-## Get Delivery Addresses
-
-Request: `GET <server-url>/users/delivery-address`
-
-needsToken: true
-
-### Parameters
-
-None
-
-### Response
-
-- result: Array[DeliveryAddress]
-
-DeliveryAddress:
-
-- id: Number
-- recipient: String
-- addressLine1: String
-- addressLine2: String - Optional
-- addressLine3: String - Optional
-- city: String
-- country: String - Two-letter code
-- state: String - Two-letter code
-- zip: String
-- addressType: String - [Home, Work, Friend, Other]
-
-**Example**
-
-```json
-[
-  {
-    "id": 1,
-    "recipient": "Ben Carman",
-    "addressLine1": "12345 Example Street",
-    "addressLine2": "Unit 103",
-    "city": "Austin",
-    "country": "US",
-    "state": "TX",
-    "zip": "78746",
-    "addressType": "Home"
-  },
-  {
-    "id": 1,
-    "recipient": "Satoshi Nakamoto",
-    "addressLine1": "789 Fake Road",
-    "city": "New York",
-    "country": "US",
-    "state": "NY",
-    "zip": "06390",
-    "addressType": "Friend"
-  }
-]
-```
-
-### Potential Errors
-
-- No exists with id userId
-
-## Add Delivery Address
-
-Request: `POST <server-url>/users/delivery-addresses/add`
-
-needsToken: true
-
-### Parameters
-
-- recipient: String
-- addressLine1: String
-- addressLine2: String - Optional
-- addressLine3: String - Optional
-- city: String
-- country: String - Two-letter code ex: `US`
-- state: String - Two-letter code or spelled out
-- zip: String
-- addressType: String - [Home, Work, Friend, Other]
-
-### Response
-
-- id: Number
-- recipient: String
-- addressLine1: String
-- addressLine2: String - Optional
-- addressLine3: String - Optional
-- city: String
-- country: String - Two-letter code
-- state: String - Two-letter code
-- zip: String
-- addressType: String - [Home, Work, Friend, Other]
-
-**Example**
-
-```json
-{
-  "id": 1,
-  "recipient": "Ben Carman",
-  "addressLine1": "12345 Example Street",
-  "addressLine2": "Unit 103",
-  "city": "Austin",
-  "country": "US",
-  "state": "TX",
-  "zip": "78746",
-  "addressType": "Home"
-}
-```
-
-### Potential Errors
-
-- Could not parse json to a DeliveryAddress
-- No exists with id userId
-
-## Update Delivery Address
-
-Request: `POST <server-url>/users/delivery-addresses/update`
-
-needsToken: true
-
-### Parameters
-
-- id: Number
-- recipient: String
-- addressLine1: String
-- addressLine2: String - Optional
-- addressLine3: String - Optional
-- city: String
-- country: String - Two-letter code ex: `US`
-- state: String - Two-letter code or spelled out
-- zip: String
-- addressType: String - [Home, Work, Friend, Other]
-
-### Response
-
-- id: Number
-- recipient: String
-- addressLine1: String
-- addressLine2: String - Optional
-- addressLine3: String - Optional
-- city: String
-- country: String - Two-letter code
-- state: String - Two-letter code
-- zip: String
-- addressType: String - [Home, Work, Friend, Other]
-
-**Example**
-
-```json
-{
-  "id": 1,
-  "recipient": "Ben Carman",
-  "addressLine1": "12345 Example Street",
-  "addressLine2": "Unit 103",
-  "city": "Austin",
-  "country": "US",
-  "state": "TX",
-  "zip": "78746",
-  "addressType": "Home"
-}
-```
-
-### Potential Errors
-
-- Could not parse json to a DeliveryAddress
-- No exists with id userId
-- Must provide delivery address id
-
-## Delete Delivery Address
-
-Request: `POST <server-url>/users/delivery-addresses/delete`
-
-needsToken: true
-
-### Parameters
-
-- id: Number
-
-### Response
-
-- result: Array[DeliveryAddress]
-
-DeliveryAddress:
-
-- id: Number
-- recipient: String
-- addressLine1: String
-- addressLine2: String - Optional
-- addressLine3: String - Optional
-- city: String
-- country: String - Two-letter code
-- state: String - Two-letter code
-- zip: String
-- addressType: String - [Home, Work, Friend, Other]
-
-**Example**
-
-```json
-[
-  {
-    "id": 1,
-    "recipient": "Ben Carman",
-    "addressLine1": "12345 Example Street",
-    "addressLine2": "Unit 103",
-    "city": "Austin",
-    "country": "US",
-    "state": "TX",
-    "zip": "78746",
-    "addressType": "Home"
-  },
-  {
-    "id": 1,
-    "recipient": "Satoshi Nakamoto",
-    "addressLine1": "789 Fake Road",
-    "city": "New York",
-    "country": "US",
-    "state": "NY",
-    "zip": "06390",
-    "addressType": "Friend"
-  }
-]
-```
-
-### Potential Errors
-
-- Could not parse json to a DeleteDeliveryAddressRequest
-- No exists with id userId
-- No delivery address exists with given id
-- User does not own delivery address $id
-
-## List Favorite Brands
-
-Request: `GET <server-url>/users/favorite/brands`
-
-needsToken: true
-
-### Parameters
-
-None
-
-### Response
-
-- result: Array[String] - List of Favorite brands
-
-**Example**
-
-```json
-[
-  "GameStop",
-  "Amazon"
-]
-```
-
-## Favorite Brands
-
-Request: `POST <server-url>/users/favorite/brands/add`
-
-needsToken: true
-
-### Parameters
-
-- brandNames: Vector[String]
-
-### Response
-
-- result: Array[String] - List of Favorite brands
-
-**Example**
-
-```json
-[
-  "GameStop",
-  "Amazon"
-]
-```
-
-## Unfavorite Brand
-
-Request: `POST <server-url>/users/favorite/brands/remove`
-
-needsToken: true
-
-### Parameters
-
-- brandName: String
-
-### Response
-
-- result: Array[String] - List of Favorite brands
-
-**Example**
-
-```json
-[
-  "GameStop",
-  "Amazon"
-]
-```
-
-## Get User Limits
-
-To see how much of the user's limit they've spent on this product
-
-Request: `POST <server-url>/svs/limits`
-
-needsToken: true
-
-### Parameters
-
-- productId: String
-
-### Response
-
-- isOpenLoop: Boolean
-- monthlySpent: Number
-- weeklySpent: Number
-- dailySpent: Number
-- monthlyLimit: Number
-- weeklyLimit: Number
-- dailyLimit: Number
-- singleLimit: Number
-
-**Example**
-
-```json
-{
-  "isOpenLoop": false,
-  "monthlySpent": 400,
-  "weeklySpent": 300,
-  "dailySpent": 100,
-  "monthlyLimit": 150000,
-  "weeklyLimit": 50000,
-  "dailyLimit": 20000,
-  "singleLimit": 2000
-}
-```
-
-### Potential Errors
-
-- Could not parse json to a GetUserLimitsRequest
+<br> 
 
 ## List Purchased Cards
 
-Returns all the gift cards the user has purchased, sorted by the date descending
+Returns all the gift cards the user has purchased, sorted by the date descending.
 
 Request: `GET <server-url>/user/giftcards`
 
@@ -696,7 +189,7 @@ Object containing arrays of products. Each array is named by the provider, since
 
 The SVS array will be of card objects containing:
 
-- cardType: String - Always "SVS" for
+- cardType: String - Always "SVS"
 - id: Number - TBC's id for this order
 - name: String - Name of company
 - date: Number - Epoch second of when order was created
@@ -762,6 +255,8 @@ Code:
 - Missing token
 - Invalid token
 - No user associated with token
+
+<br> 
 
 ## Archive Gift card
 
@@ -840,3 +335,541 @@ Code:
 - Could not find order with given orderId
 - Order does not belong to current user
 - Order has not been completed
+
+<br>
+
+## Get Referral Activity
+
+Request: `GET <server-url>/users/referral-activity`
+
+needsToken: true
+
+### Parameters
+
+None
+
+### Response
+
+- result: Array[ReferralBonus]
+
+ReferralBonus:
+
+- id: Number
+- date: Number
+- amount: Number - in satoshis
+- bonusType: String - [NewUser, SignUpBonus, PurchasedGiftCardBonus]
+
+**Example**
+```json
+[
+  {
+    "id": 2,
+    "date": 1643748792,
+    "amount": 1000,
+    "activityType": "SignUpBonus"
+  },
+  {
+    "id": 1,
+    "date": 1643700000,
+    "amount": 0,
+    "activityType": "NewUser"
+  }
+]
+```
+
+<br>
+
+## Verify Username Availability
+Username are unique, this API allows you to check if a username is still available.
+
+Request: `POST <server-url>/auth/username/verify`
+
+needsToken: false
+
+### Parameters
+
+- username: String
+
+### Response
+
+- result: Boolean
+
+**Example**
+
+```json
+true
+```
+
+### Potential Errors
+
+None
+
+<br> 
+
+## Set Username
+Allows a user to set their username. This will result in an error if the username is already taken.
+
+Request: `POST <server-url>/users/set-username`
+
+needsToken: true
+
+### Parameters
+
+- username: String
+
+### Response
+
+- result: Number - The user's TBC id
+
+**Example**
+```json
+1
+```
+
+### Potential Errors
+
+- Could not parse json to a SetUsernameRequest
+- Username is already taken
+- No user found with id $userId
+- User must have email confirmed to set username
+- Invalid username: Username too short
+- Invalid username: Username too long
+- Invalid username: Username contains invalid character
+- Invalid username: Username must start with a letter
+- Invalid username: Illegal username
+- Invalid username: Username contains illegal string
+
+<br> 
+
+## Set Profile Picture
+Allows a user to set their profile picture as a link to an image.
+
+Request: `POST <server-url>/users/set-profile-pic`
+
+needsToken: true
+
+### Parameters
+
+- link: String - URL to profile picture
+
+### Response
+
+null
+
+**Example**
+```json
+null
+```
+
+### Potential Errors
+
+- Could not parse json to a SetProfilePicRequest
+- No user found with id $userId
+- User must have email confirmed to set profile pic
+
+<br> 
+
+## Request Email Confirmation Code
+Allows a user to confirm their email address by sending them an email with a confirmation code.
+
+Request: `POST <server-url>/users/request-email-code`
+
+needsToken: true
+
+### Parameters
+
+- email: String
+
+### Response
+
+Null
+
+**Example**
+```json
+null
+```
+
+### Potential Errors
+
+- Could not parse json to a DeliveryAddress
+- Email already confirmed
+- Email does not match user's email
+
+<br> 
+
+## Request Email Reset Link
+
+Sends email with reset link. If the user clicks the link their email will be changed and confirmed.
+
+Request: `POST <server-url>/users/request-change-email`
+
+needsToken: true
+
+### Parameters
+
+- email: String
+
+### Response
+
+None
+
+**Example**
+```json
+null
+```
+
+### Potential Errors
+
+- Could not parse json to a RequestEmailCodeRequest
+
+<br> 
+
+## Get User Limits
+
+To see how much of the user's limit they've spent on a specific product.
+
+Request: `POST <server-url>/svs/limits`
+
+needsToken: true
+
+### Parameters
+
+- productId: String
+
+### Response
+
+- isOpenLoop: Boolean
+- monthlySpent: Number
+- weeklySpent: Number
+- dailySpent: Number
+- monthlyLimit: Number
+- weeklyLimit: Number
+- dailyLimit: Number
+- singleLimit: Number
+
+**Example**
+
+```json
+{
+  "isOpenLoop": false,
+  "monthlySpent": 400,
+  "weeklySpent": 300,
+  "dailySpent": 100,
+  "monthlyLimit": 150000,
+  "weeklyLimit": 50000,
+  "dailyLimit": 20000,
+  "singleLimit": 2000
+}
+```
+
+### Potential Errors
+
+- Could not parse json to a GetUserLimitsRequest
+
+<br>
+
+## List Delivery Addresses
+
+Request: `GET <server-url>/users/delivery-address`
+
+needsToken: true
+
+### Parameters
+
+None
+
+### Response
+
+- result: Array[DeliveryAddress]
+
+DeliveryAddress:
+
+- id: Number
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code
+- state: String - Two-letter code
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+**Example**
+
+```json
+[
+  {
+    "id": 1,
+    "recipient": "Ben Carman",
+    "addressLine1": "12345 Example Street",
+    "addressLine2": "Unit 103",
+    "city": "Austin",
+    "country": "US",
+    "state": "TX",
+    "zip": "78746",
+    "addressType": "Home"
+  },
+  {
+    "id": 1,
+    "recipient": "Satoshi Nakamoto",
+    "addressLine1": "789 Fake Road",
+    "city": "New York",
+    "country": "US",
+    "state": "NY",
+    "zip": "06390",
+    "addressType": "Friend"
+  }
+]
+```
+
+### Potential Errors
+
+- No exists with id userId
+
+<br> 
+
+## Add Delivery Address
+
+Request: `POST <server-url>/users/delivery-addresses/add`
+
+needsToken: true
+
+### Parameters
+
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code ex: `US`
+- state: String - Two-letter code or spelled out
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+### Response
+
+- id: Number
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code
+- state: String - Two-letter code
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+**Example**
+
+```json
+{
+  "id": 1,
+  "recipient": "Ben Carman",
+  "addressLine1": "12345 Example Street",
+  "addressLine2": "Unit 103",
+  "city": "Austin",
+  "country": "US",
+  "state": "TX",
+  "zip": "78746",
+  "addressType": "Home"
+}
+```
+
+### Potential Errors
+
+- Could not parse json to a DeliveryAddress
+- No exists with id userId
+
+<br> 
+
+## Update Delivery Address
+
+Request: `POST <server-url>/users/delivery-addresses/update`
+
+needsToken: true
+
+### Parameters
+
+- id: Number
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code ex: `US`
+- state: String - Two-letter code or spelled out
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+### Response
+
+- id: Number
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code
+- state: String - Two-letter code
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+**Example**
+
+```json
+{
+  "id": 1,
+  "recipient": "Ben Carman",
+  "addressLine1": "12345 Example Street",
+  "addressLine2": "Unit 103",
+  "city": "Austin",
+  "country": "US",
+  "state": "TX",
+  "zip": "78746",
+  "addressType": "Home"
+}
+```
+
+### Potential Errors
+
+- Could not parse json to a DeliveryAddress
+- No exists with id userId
+- Must provide delivery address id
+
+<br> 
+
+## Delete Delivery Address
+
+Request: `POST <server-url>/users/delivery-addresses/delete`
+
+needsToken: true
+
+### Parameters
+
+- id: Number
+
+### Response
+
+- result: Array[DeliveryAddress]
+
+DeliveryAddress:
+
+- id: Number
+- recipient: String
+- addressLine1: String
+- addressLine2: String - Optional
+- addressLine3: String - Optional
+- city: String
+- country: String - Two-letter code
+- state: String - Two-letter code
+- zip: String
+- addressType: String - [Home, Work, Friend, Other]
+
+**Example**
+
+```json
+[
+  {
+    "id": 1,
+    "recipient": "Ben Carman",
+    "addressLine1": "12345 Example Street",
+    "addressLine2": "Unit 103",
+    "city": "Austin",
+    "country": "US",
+    "state": "TX",
+    "zip": "78746",
+    "addressType": "Home"
+  },
+  {
+    "id": 1,
+    "recipient": "Satoshi Nakamoto",
+    "addressLine1": "789 Fake Road",
+    "city": "New York",
+    "country": "US",
+    "state": "NY",
+    "zip": "06390",
+    "addressType": "Friend"
+  }
+]
+```
+
+### Potential Errors
+
+- Could not parse json to a DeleteDeliveryAddressRequest
+- No exists with id userId
+- No delivery address exists with given id
+- User does not own delivery address $id
+
+<br> 
+
+## List Favorite Brands
+
+Request: `GET <server-url>/users/favorite/brands`
+
+needsToken: true
+
+### Parameters
+
+None
+
+### Response
+
+- result: Array[String] - List of Favorite brands
+
+**Example**
+
+```json
+[
+  "GameStop",
+  "Amazon"
+]
+```
+
+## Add Favorite Brands
+
+Request: `POST <server-url>/users/favorite/brands/add`
+
+needsToken: true
+
+### Parameters
+
+- brandNames: Vector[String]
+
+### Response
+
+- result: Array[String] - List of Favorite brands
+
+**Example**
+
+```json
+[
+  "GameStop",
+  "Amazon"
+]
+```
+
+<br> 
+
+## Remove Favorite Brands
+
+Request: `POST <server-url>/users/favorite/brands/remove`
+
+needsToken: true
+
+### Parameters
+
+- brandName: String
+
+### Response
+
+- result: Array[String] - List of Favorite brands
+
+**Example**
+
+```json
+[
+  "GameStop",
+  "Amazon"
+]
+```
