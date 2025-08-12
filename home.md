@@ -1,33 +1,46 @@
-# TBC Gift Card Integration Documentation
+# The Bitcoin Company Integration Wiki
 
-TBC provides 2 main ways to integrate our gift cards. If you would like to embed our UI in your own application, check out the [Embed docs](embed). If you would like to utilize our API, continue to the API docs below.
+TBC offers two services which you can integrate into your platform - each has its own set of documentation:
+1. [Buying gift cards and prepaid debit cards](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards)
+2. [Sending international remittances](https://github.com/The-Bitcoin-Company/api-docs/wiki/remittance)
 
-## TBC Gift Card API Documentation
+<br>
 
-Welcome to The Bitcoin Company API documentation! Here you will find all the information you need to integrate our gift card API 
-into your application and leverage our services. Our API provides a comprehensive set of endpoints that allow you to buy 
-gift cards and prepaid cards.
+## General API Design
 
-To work with our API you first need to register an account and obtain an access token which can be used to invoke 
-protected endpoints via your account. Once you have your API key, you can start exploring our API endpoints and making 
-requests. Our documentation provides detailed explanations of each endpoint, including the required parameters, response 
-formats, and examples.
+To work with our APIs, you first need to register a user account and obtain access credentials which can be used to invoke protected endpoints. More specifically, for our [gift card endpoints](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards), you will use a JWT access token to send requests via your user account. On the other hand, for our [remittance endpoints](https://github.com/The-Bitcoin-Company/api-docs/wiki/remittance), you will primarily use an organization-based API Key and API Secret which we provide to you. 
 
-We have designed our API to be developer-friendly, providing clear and concise responses in JSON format. Error handling 
-is also well-defined, allowing you to handle any issues that may arise during API interactions. Please note that we 
-enforce rate limiting on certain endpoints to ensure fair usage of our API. If you have any questions or need assistance 
-while integrating our API, our support team is here to help. Feel free to reach out to us with any inquiries or feedback 
-you may have.
+Once you have your access credentials, you can start exploring our API endpoints and making requests. Our documentation provides detailed explanations of each endpoint, including the required parameters, response formats, potential errors, and example responses.
 
-### General API design
+We have designed our API to be developer-friendly, providing clear and concise responses in JSON format. Error handling is also well-defined, allowing you to handle any issues that may arise during API interactions.
 
-#### Responses
+Please note that we enforce rate limiting on certain endpoints to ensure fair usage of our API. If you have any questions or need assistance while integrating our API, our support team is here to help - please reach out to us with any inquiries or feedback you may have.
 
-All API responses are returned in a response container that either returns the requested data or a json encoded error in 
-case of such. Error responses are return with an appropriate HTTP error status code (eg.: 401) which is also part of the 
-json resonse. The response container looks like the following.
+<br>
 
-**Successful response (200 OK)**
+### API Server URLs
+
+We have two environments for our APIs, a sandbox and a production environment. The sandbox environment can be used for testing your integration and exploring the API. Some features might not be fully available in the sandbox, but we try to keep it as close as possible to the production behavior.
+
+**The sandbox environment (using Mutinynet Signet) is available at:**
+
+```
+https://api.dev.thebitcoincompany.com
+```
+
+**The production environment (using Mainnet and real money) is available at:**
+
+```
+https://api.thebitcoincompany.com
+```
+
+<br>
+
+### API Responses
+
+All API responses are returned in a response container that either returns the requested data or a JSON encoded error. Error responses are returned with an appropriate HTTP error status code (eg, 401), which is also part of the JSON response. The response container looks like the following:
+
+**Successful Response (200 OK)**
 ```json
 {
   "statusCode": 200,
@@ -38,7 +51,7 @@ json resonse. The response container looks like the following.
 }
 ```
 
-**Error response (400 Bad Request)**
+**Error Response (400 Bad Request)**
 ```json
 {
   "statusCode": 400,
@@ -46,41 +59,3 @@ json resonse. The response container looks like the following.
   "error": "Some error message"
 }
 ```
-
-#### Server URLs
-
-We have two environments for our API, a sandbox and a production environment. The sandbox environment can be used for 
-testing your integration and exploring the API. Some features might not be fully available in the sandbox but we try to 
-keep it as close as possible to the production behaviour. The sandbox environment is available at:
-
-```
-https://api.dev.thebitcoincompany.com
-```
-
-The production environment is using `real money` and is available at:
-
-```
-https://api.thebitcoincompany.com
-```
-
-#### Authenticated requests
-
-Some API endpoints require authentication. In order to authenticate a request, you need to provide an access token in 
-the `Authorization` header of the request as a Bearer credential.
-
-```
-Authorization: Bearer <access_token>
-```
-
-In addition to the access token there exists a refresh token which can be used to obtain a new access token. When using
-the refresh token, the `Authorization` header should contain the refresh token as a Bearer credential.
-
-```
-Authorization: Bearer <refresh_token>
-```
-
-### Gift Card API endpoints by category
-- [Authentication](https://github.com/The-Bitcoin-Company/api-docs/wiki/authentication)
-- [Account](https://github.com/The-Bitcoin-Company/api-docs/wiki/account)
-- [Gift Cards](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Purchase)
-- [Withdrawals](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Withdrawal)
