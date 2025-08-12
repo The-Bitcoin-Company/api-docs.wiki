@@ -1,6 +1,12 @@
-# Authentication
+# Gift Cards - Authentication
 
-To work with most of our APIs you first need to register an account and obtain an access token which is required to invoke protected endpoints via your account. 
+To work with most of our APIs you first need to register an account and obtain a JWT access token which is required to invoke protected endpoints via your account. 
+
+When using a protected endpoint, in order to authenticate your request, you must provide the access token in the `Authorization` header of the request as a Bearer credential. For example:
+
+```
+Authorization: Bearer <access_token>
+```
 
 When registering an account (and logging in each time) you will be provided with both an access token and refresh token. Access tokens last for 1 hour, whereas refresh tokens last for 21 days. You can use your refresh token to generate both a new access token and refresh token.
 
