@@ -10,7 +10,7 @@ Authorization: Bearer <access_token>
 
 When registering an account (and logging in each time) you will be provided with both an access token and refresh token. Access tokens last for 1 hour, whereas refresh tokens last for 21 days. You can use your refresh token to generate both a new access token and refresh token.
 
-APIs for signing up and logging in (with email/password authentication), resetting password, and generating new access and refresh tokens are detailed [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Authentication).
+APIs for signing up and logging in (with email/password authentication), resetting password, and generating new access and refresh tokens are detailed [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Authentication). Alternatively, you can perform most of these functions (eg, signing up, logging in, and resetting password) via our [sandbox web app](https://app.dev.thebitcoincompany.com) or [production web app](https://app.thebitcoincompany.com).
 
 <br>
 
