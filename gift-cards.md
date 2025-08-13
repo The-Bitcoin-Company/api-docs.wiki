@@ -4,11 +4,11 @@
 We provide two main ways to integrate our gift cards service (each with a different profit model for you):
 
 1. **Reseller Model:** You purchase our cards via your TBC account and then resell these to your users (ie, all card orders funnel through your single account, which lets us set a higher than usual discount/reward rate on your account and you therefore always get a cut of the sale). For example, depending on your volume, we could set a discount/reward rate of 1% for our Visa cards, which means that would be your portion of every Visa sale. It's up to you if you pass any of that on to your users. This reseller model which can only be done via an [API integration](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards/#api-integration). This model also requires you to KYB with us prior to your launch.
-2. **Referral Model:** Your users set up their own accounts (while using your referral code) and all gift card purchases are managed through their individual user accounts. You get referral rewards for any purchases your referred users make. More specifically, by default, you get 1% of whatever rewards your referred users earn, although we can increase your referral reward rate to a higher level (eg, 10%). This referral model can be done either via an [API integration](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards/#api-integration) or [embedding our app via iFrame or WebView](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards/embed-integration). This model generally does not require you to KYB with us.
+2. **Referral Model:** Your users set up their own accounts (while using your referral code) and all gift card purchases are managed through their individual user accounts. You get referral rewards for any purchases your referred users make. More specifically, by default, you get 1% of whatever rewards your referred users earn, although we can increase your referral reward rate to a higher level (eg, 10%). This referral model can be done either via an [API integration](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards/#api-integration) or [embedding our app via iFrame or WebView](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards#embed-integration). This model generally does not require you to KYB with us.
 
 Please keep in mind the nuance in the Referral Model - that is, you get a cut of the **rewards** your referred users earn. Each user's rewards can vary depending on the gift card brands they purchase, the promotions we run, and how many referrals that user has (ie, because user rewards increase if they have more referrals). For this reason, most of our partners go with the Reseller Model instead, due to the improved profit model (ie, you get a predictable % of each sale, based on the discount/rewards we agree to set for you); it's also a cleaner model as you're simply setting up and using a single account.
 
-If you would like to utilize our APIs, then continue to the [API integration section below](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards/#api-integration). Alternatively, if you would like to embed our UI in your own application, then check out the [Embed integration section below](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards/embed-integration).
+If you would like to utilize our APIs, then continue to the [API integration section below](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards/#api-integration). Alternatively, if you would like to embed our UI in your own application, then check out the [Embed integration section below](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards/#embed-integration).
 
 <br>
 
@@ -57,19 +57,19 @@ In terms of sandbox withdrawals, you can only withdraw your sats reward balance 
 
 ## API Integration
 
-### Authentication API Endpoints
+### Authentication Endpoints
 
 To create an account, log in, reset your password, and manage your access tokens, please see our [**Authentication** docs](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards-%E2%80%90-authentication).
 
 <br>
 
-### Account Management API Endpoints
+### Account Management Endpoints
 
 To manage an existing user account (eg, update username, change email, check purchase history, etc), please see our [**Account Management** docs](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards-%E2%80%90-account-management).
 
 <br>
 
-### Gift Card Purchasing API Endpoints
+### Gift Card Purchasing Endpoints
 
 In terms of **Gift Card Purchasing** endpoints, our API docs are [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Purchase). The main endpoints are:
 - [get a list of available gift cards](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Purchase/listGiftCards)
@@ -81,7 +81,7 @@ In terms of **Gift Card Purchasing** endpoints, our API docs are [here](https://
 
 <br>
 
-### Rewards Withdrawal API Endpoints
+### Rewards Withdrawal Endpoints
 
 In regards to our **Withdrawal** endpoints, our API docs are [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Withdrawal). The main endpoints are:
 - [request sats reward balance withdrawal](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Withdrawal/queueWithdrawal)
