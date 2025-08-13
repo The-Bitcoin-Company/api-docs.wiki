@@ -1,6 +1,6 @@
 # Remittance
 
-This is a standalone Wiki page about our Remittance APIs. If you are looking for documentation regarding our gift cards and prepaid cards, then please see the separate Wiki pages [here](https://github.com/The-Bitcoin-Company/api-docs/wiki).
+This is a standalone Wiki page about our Remittance APIs. If you are looking for documentation regarding our gift cards and prepaid cards, then please see the separate Wiki pages [here](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards).
 
 <br>
 
