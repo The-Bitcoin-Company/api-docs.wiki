@@ -8,7 +8,7 @@ TBC offers two services which you can integrate into your platform - each has it
 
 ## General API Design
 
-To work with our APIs, you first need to register a user account and obtain access credentials which can be used to invoke protected endpoints. More specifically, for our [gift card endpoints](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards), you will use a JWT access token to send requests via your user account. On the other hand, for our [remittance endpoints](https://github.com/The-Bitcoin-Company/api-docs/wiki/remittance), you will primarily use an organization-based API Key and API Secret which we provide to you. 
+To work with our APIs, you first need to register a user account and obtain access credentials which can be used to invoke protected endpoints. More specifically, for our [gift card endpoints](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards#api-integration), you will use a JWT access token to send requests via your user account. On the other hand, for our [remittance endpoints](https://github.com/The-Bitcoin-Company/api-docs/wiki/remittance), you will primarily use an organization-based API Key and API Secret which we provide to you. 
 
 Once you have your access credentials, you can start exploring our API endpoints and making requests. Our documentation provides detailed explanations of each endpoint, including the required parameters, response formats, potential errors, and example responses.
 
