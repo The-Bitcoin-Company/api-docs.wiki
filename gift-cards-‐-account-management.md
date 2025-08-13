@@ -1,4 +1,4 @@
-# Gift Cards - User Account Management
+# Gift Cards - Account Management
 
 These API endpoints relate to managing an existing user account. All response examples are in JSON and the response container as described in [home](https://github.com/The-Bitcoin-Company/api-docs/wiki/home) is not included.
 
