@@ -15,7 +15,7 @@ If you would like to utilize our APIs, then continue to the [API Integration sec
 ## KYB/KYC Requirements and Purchase Limits
 
 Without KYB/KYC, we automatically enforce:
-1. Gift card limits (ie, up to 1,000 USD for closed loop [eg, Walmart, Amazon] and 2,000 USD for open loop [eg, Visa & Mastercard]). 
+1. Gift card limits (ie, up to 2,000 USD for closed loop [eg, Walmart, Amazon] and 1,000 USD for open loop [eg, Visa & Mastercard]). 
 2. Daily account limits (up to 10,000 USD per user per day).
 
 If you KYB, then your daily account limit becomes unlimited. Additionally, by KYB'ing, you get access to higher value open loop cards (specifically our US-Only Visa product) - these are accessible for your KYB'd business or for any of your users who have also KYC'd. These $1,001-$10,000 US-Only Visa cards aren't accessible via our API yet - we currently deal with those orders out-of-band. They can be handy if you're paying bills or making large purchases with our cards.
