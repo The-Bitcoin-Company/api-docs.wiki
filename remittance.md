@@ -94,7 +94,7 @@ Our remittance service operates through our Brazil Virtual Asset Service Provide
 
 We can currently only service **recipients** from Brazil and Mexico (ie, respectively, with either a Pix or SPEI receiving address). We will launch additional LatAm recipient currency support soon (eg, Argentine Peso and Colombian Peso).
 
-Similarly, we can only support **senders** from Brazil, Mexico, Argentina, Colombia, and other LatAm countries. Note that we **do not** have MSB/MTL-type licenses in other jurisdictions (eg, USA, Canada, UK, EU) - this means we cannot service senders from those locations. The only exception is if your company has MSB/MTL-type licenses in those other jurisdictions (or you are able to use equivalent third party licenses). In future, we will have the required licenses in places like the US and EU too, so if you're eventually looking at a sending flow like from the USA or EU to Mexico/Brazil, then we can provide that as well (just not currently).
+Similarly, we can only support **senders** from Brazil, Mexico, Argentina, Colombia, and other LatAm countries. Note that we **do not** have MSB/MTL-type licenses in other jurisdictions (eg, USA, Canada, UK, EU) - this means we cannot service senders from those locations. The only exception is if your company has MSB/MTL-type licenses in those other jurisdictions (or you are able to use equivalent third party licenses). In future, we will have the required licenses in places like the US and EU too, so if you're eventually looking at a sending flow from the USA or EU to Brazil/Mexico then we can provide that as well (just not currently).
 
 <br>
 
