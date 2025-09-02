@@ -26,6 +26,14 @@ Contact us if you need to KYB your business or KYC any of your users - we will p
 
 <br>
 
+### Serviceable Countries
+
+Our gift card service is not available in the following countries: Cuba, Iran, North Korea, Russia, Syria, or Ukraine. If you are using our Referral Model integration, then we automatically block these countries for you. If you are using our Reseller Model, then you must implement your own geo-restrictions (eg, IP-based) so these countries cannot purchase any of our gift cards.
+
+Regarding specifically our International Visa and Mastercards, these are not available in the following countries: Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Ascension Island, Azerbaijan, Bahrain, Bangladesh, Belarus, Benin, Bhutan, Bouvet Island, Brunei, Cambodia, Cameroon, Canary Islands, Tristan da Cunha, Chad, Christmas Island, Cocos Islands, Clipperton Island, Ceuta and Melilla, Cuba, Curaçao, Cyprus, Czechia, Democratic Republic of the Congo, Diego Garcia, Djibouti, Egypt, Eritrea, Estonia, Eswatini, Ethiopia, French Guiana, French Polynesia, French Southern Territories, Ghana, Guernsey, Heard Island and McDonald Islands, Holy See, Hong Kong, Indonesia, Iran, Iraq, Isle of Man, Italy, Ivory Coast, Jordan, Kazakhstan, Kenya, Kuwait, Kyrgyzstan, Laos, Lebanon, Lesotho, Liberia, Libya, Macao, Madagascar, Malaysia, Mali, Mauritius, Mayotte, Mongolia, Montenegro, Montserrat, Morocco, Mozambique, Myanmar, Namibia, Nauru, Nepal, New Caledonia, Nicaragua, Niger, Nigeria, Niue, North Korea, Norway, Pakistan, Palau, Palestine, Qatar, North Macedonia, Republic of the Congo, Romania, Rwanda, Saudi Arabia, Serbia, Somalia, South Sudan, Sri Lanka, Sudan, Suriname, Svalbard and Jan Mayen, Sweden, Syria, Taiwan, Tajikistan, Tanzania, Timor-Leste, Togo, Tokelau, Tonga, Trinidad and Tobago, Tunisia, Turkey, Turkmenistan, Turks and Caicos Islands, Tuvalu, Uganda, Ukraine, United Arab Emirates, Uzbekistan, Venezuela, Vietnam, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands, or Kosovo. Note that some of these countries are not allowed to access our International Visa and Mastercards because they are prohibited by the card issuer (and you can find this prohibited list in the checkout terms for our Visa and Mastercard products), while others should not access our International Visa and Mastercards due to user reports of difficulty redeeming and spending the cards in those locations. If you are using our Referral Model integration, then we automatically block these countries for you. If you are using our Reseller Model, then you must implement your own geo-restrictions (eg, IP-based) so these countries cannot purchase our International Visa or Mastercards.
+
+<br>
+
 ## Payment Methods
 
 Payment for each gift card order is handled automatically via our infrastructure (ie, at the end of the checkout process we will present an invoice to be paid to complete the order).
