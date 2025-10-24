@@ -25,7 +25,7 @@ We also have some in-development **Organization Management** endpoints documente
 Less frequently used Organization endpoints are:
 - [creating/updating organization users](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/upsertOrganizationUserRoute)
 - [deleting organization users](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/deleteOrganizationUserRoute)
-- [creating a spread account](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/upsertOrganizationSpreadAccountRoute) (ie, used if you do not already collect a spread/fee via your own platform)
+- [creating/updating a spread account](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/organization/upsertOrganizationSpreadAccountRoute) (ie, used if you do not already collect a spread/fee via your own platform)
 
 Note that the Organization endpoints are a work-in-progress and not necessary to get remittances working (ie, [the Remittance docs](api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/remittance) cover sending remittances end-to-end).
 
