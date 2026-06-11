@@ -18,6 +18,8 @@ Without KYB/KYC, we automatically enforce:
 1. Gift card limits (ie, up to 2,000 USD for closed loop [eg, Walmart, Amazon] and 1,000 USD for open loop [eg, Visa & Mastercard]). 
 2. Daily account limits (up to 10,000 USD per user per day).
 
+These per-card and per-day limits are set in alignment with [FinCEN's Prepaid Access / Stored Value Exemption](https://www.fincen.gov/news/news-releases/fincen-issues-prepaid-access-final-rule).
+
 If you KYB, then your daily account limit becomes unlimited. Additionally, by KYB'ing, you get access to higher value open loop cards (specifically our US-Only Visa product) - these are accessible for your KYB'd business or for any of your users who have also KYC'd. These $1,001-$10,000 US-Only Visa cards aren't accessible via our API yet - we currently deal with those orders out-of-band. They can be handy if you're paying bills or making large purchases with our cards.
 
 **If you're reselling our cards, then you must KYB with us prior to your launch.** Your users do not need to KYC, as long as no individual user is buying more than $10,000 USD in cards per day from you. If an individual user ends up buying more than that, then you need to KYC them (and we need access to this information). In practice, most users do not need to KYC, given they can stack multiple cards up to the $10,000 daily limit (eg, an individual user buying 10x $1,000 cards per day is allowed and requires no KYC for them).
