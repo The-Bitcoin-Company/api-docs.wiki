@@ -47,7 +47,7 @@ Payment for each gift card order is handled automatically via our infrastructure
 In regards to payments in the Reseller Model, there are currently two options:
 
 1. You pay by bitcoin (on-chain or LN) for each order.
-2. You pre-fund your account with TBC credit (denominated in USD), which you then use to pay for each order. You can [top-up your TBC credit balance by generating and paying a top-up invoice with bitcoin](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Purchase/balanceTopUpRoute). Alternatively, you can top-up your TBC credit balance manually by sending us a fiat bank transfer (eg, USD via Wire or ACH).
+2. You pre-fund your account with TBC credit (denominated in USD), which you then use to pay for each order. You can [top-up your TBC credit balance by generating and paying a top-up invoice with bitcoin](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/create_user_topup). Alternatively, you can top-up your TBC credit balance manually by sending us a fiat bank transfer (eg, USD via Wire or ACH).
 
 In terms of payments in the Referral Model, these are completed automatically and directly by each individual user (ie, not you). Users can pay with bitcoin directly, or they can top-up their TBC credit balance using bitcoin and then spend from their TBC credit balance. 
 
@@ -85,20 +85,19 @@ To manage an existing user account (eg, update username, change email, check pur
 
 ### Gift Card Purchasing Endpoints
 
-In terms of **Gift Card Purchasing** endpoints, our API docs are [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Purchase). The main endpoints are:
-- [get a list of available gift cards](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Purchase/listGiftCards)
-- [create a TBC credit balance top-up order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Purchase/balanceTopUpRoute)
-- [create a gift card order with TBC credit balance and/or sats reward balance as the payment method](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Purchase/giftCardPurchaseBalanceRoute)
-- [create a gift card order with bitcoin as the payment method](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Purchase/giftCardPurchaseBitcoinRoute) (you can also apply your TBC credit balance and/or sats reward balance towards this order - a bitcoin invoice will be presented for whatever amount is left owing after your balance is applied to the order)
-- [check the status of an order paid via bitcoin on-chain](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Purchase/getAddressStatus)
-- [check the status of an order paid via bitcoin Lightning](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Purchase/getInvoiceStatus)
+In terms of **Gift Card Purchasing** endpoints, our API docs are [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards). The main endpoints are:
+- [get a list of available gift cards](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/list_giftcards)
+- [get information about a specific gift card product](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/get_giftcard))
+- [create a gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/create_giftcard_order) (you can also apply your TBC credit balance and/or sats reward balance towards this order - a bitcoin invoice will be presented for whatever amount is left owing after your balance is applied to the order)
+- [get a gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/get_giftcard_order) (returns an order's status and details, including the claim codes once the order is complete; alternatively, you can subscribe to order events via the [notifications (SSE) endpoint](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Notifications/subscribe_sse))
+- [create a TBC credit balance top-up order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/create_user_topup)
 
 <br>
 
 ### Rewards Withdrawal Endpoints
 
-In regards to our **Withdrawal** endpoints, our API docs are [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Withdrawal). The main endpoints are:
-- [request sats reward balance withdrawal](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Withdrawal/queueWithdrawal)
+In regards to our **Withdrawal** endpoints, the two main endpoints are:
+- [request a sats reward balance withdrawal](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/create_user_withdrawal) (accepts an on-chain address, Lightning invoice, LNURL, lightning address, or node pubkey)
 - [get withdrawal history](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Withdrawal/getWithdrawalHistory)
 
 <br>
