@@ -1,14 +1,14 @@
 # The Bitcoin Company Integration Wiki
 
-TBC offers two services which you can integrate into your platform - each has its own set of documentation:
-1. [Buying gift cards and prepaid debit cards](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards)
-2. [Sending international remittances](https://github.com/The-Bitcoin-Company/api-docs/wiki/remittance)
+This section covers our General API Design.
+
+This section should be read in conjunction with our documentation specific to [buying gift cards and prepaid debit cards](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards).
 
 <br>
 
 ## General API Design
 
-To work with our APIs, you first need to register a user account and obtain access credentials which can be used to invoke protected endpoints. More specifically, for our [gift card endpoints](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards#api-integration), you will use a JWT access token to send requests via your user account. On the other hand, for our [remittance endpoints](https://github.com/The-Bitcoin-Company/api-docs/wiki/remittance#remittance-api-documentation), you will primarily use an organization-based API Key and API Secret which we provide to you. 
+To work with our APIs, you first need to register a user account and obtain access credentials which can be used to invoke protected endpoints. More specifically, for our [gift card endpoints](https://github.com/The-Bitcoin-Company/api-docs/wiki/gift-cards#api-integration), you will use a JWT access token to send requests via your user account.
 
 Once you have your access credentials, you can start exploring our API endpoints and making requests. Our documentation provides detailed explanations of each endpoint, including the required parameters, response formats, potential errors, and example responses.
 
