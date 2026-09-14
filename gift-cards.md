@@ -88,8 +88,8 @@ To manage an existing user account (eg, update username, change email, check pur
 In terms of **Gift Card Purchasing** endpoints, our API docs are [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards). The main endpoints are:
 - [get a list of available gift cards](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/list_giftcards)
 - [get information about a specific gift card product](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/get_giftcard))
-- [create a gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/create_giftcard_order) (you can also apply your TBC credit balance and/or sats reward balance towards this order - a bitcoin invoice will be presented for whatever amount is left owing after your balance is applied to the order)
-- [get a gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/get_giftcard_order) (returns an order's status and details, including the claim codes once the order is complete; alternatively, you can subscribe to order events via the [notifications (SSE) endpoint](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Notifications/subscribe_sse))
+- [create a gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/create_giftcard_order) (you can apply your TBC credit balance and/or sats reward balance towards this order - a bitcoin invoice will be presented for whatever amount is left owing after your balance is applied to the order)
+- [get a gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/get_giftcard_order) (returns an order's status and details, including the claim link/code once the order is complete; alternatively, you can subscribe to order events via the [notifications (SSE) endpoint](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Notifications/subscribe_sse))
 - [create a TBC credit balance top-up order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/create_user_topup)
 
 <br>
@@ -97,7 +97,7 @@ In terms of **Gift Card Purchasing** endpoints, our API docs are [here](https://
 ### Rewards Withdrawal Endpoints
 
 In regards to our **Withdrawal** endpoints, the two main endpoints are:
-- [request a sats reward balance withdrawal](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/create_user_withdrawal) (accepts an on-chain address, Lightning invoice, LNURL, lightning address, or node pubkey)
+- [request a sats reward balance withdrawal](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/create_user_withdrawal)
 - [get withdrawal history](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https%3A%2F%2Fapi.dev.thebitcoincompany.com%2Fopenapi%2Fapi-docs%2Fswagger.json#/Withdrawal/getWithdrawalHistory)
 
 <br>
