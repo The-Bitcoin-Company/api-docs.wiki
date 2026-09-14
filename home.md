@@ -34,6 +34,8 @@ https://api.dev.thebitcoincompany.com
 https://api.thebitcoincompany.com
 ```
 
+**Note:** We are progressively migrating endpoints to our newer API (V2), served under the `/v2` path (eg, `https://api.thebitcoincompany.com/v2`), while some endpoints remain on the root path above. Please check each endpoint's documentation to confirm which path to use.
+
 <br>
 
 ### API Responses
