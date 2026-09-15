@@ -87,7 +87,7 @@ To manage an existing user account (eg, update username, change email, check pur
 
 In terms of **Gift Card Purchasing** endpoints, our API docs are [here](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards). The main endpoints are:
 - [get a list of available gift cards](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/list_giftcards)
-- [get information about a specific gift card product](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/get_giftcard))
+- [get information about a specific gift card product](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/get_giftcard)
 - [create a gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/create_giftcard_order) (you can apply your TBC credit balance and/or sats reward balance towards this order - a bitcoin invoice will be presented for whatever amount is left owing after your balance is applied to the order)
 - [get a gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/get_giftcard_order) (returns an order's status and details, including the claim link/code once the order is complete)
 - [create a TBC credit balance top-up order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/create_user_topup)
