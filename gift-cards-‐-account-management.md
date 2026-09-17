@@ -7,7 +7,7 @@ These API endpoints relate to managing an existing user account. All response ex
 ## Profile
 
 - [get user profile](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/get_giftcard_user) (returns user account info, including balances, email, username, referral stats, and notification settings)
-- [update user profile](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/update_giftcard_profile) (update one or more user profile fields, such as username, email, name, preferred country/language, lightning address, and notification settings)
+- [update user profile](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/update_giftcard_profile) (update one or more user profile fields)
 
 <br>
 
