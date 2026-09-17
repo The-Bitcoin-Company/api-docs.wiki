@@ -4,341 +4,28 @@ These API endpoints relate to managing an existing user account. All response ex
 
 <br> 
 
-## Lookup User
-Retrieves the current user's information.
+## Profile
 
-Request: `GET <server-url>/users/find`
-
-needsToken: true
-
-### Parameters
-
-None
-
-### Response
-
-- id: Number - user's id
-- email: String
-- username: String - Not set until user sets it
-- emailConfirmed: Boolean
-- completedOnboarding: Boolean
-- balance: Number - In satoshis
-- pendingBalance: Number - In satoshis
-
-**Example**
-```json
-{
-  "id": 1,
-  "email": "carman@thebitcoincompany.com",
-  "emailConfirmed": false,
-  "completedOnboarding": false,
-  "balance": 0,
-  "pendingBalance": 0
-}
-```
-
-### Potential Errors
-
-- Invalid auth token
-- Missing auth token
-- Could not find user - this shouldn't be possible if you have a valid token
-
-<br> 
-
-## Get User Activity
-
-Request: `GET <server-url>/users/activity`
-
-needsToken: true
-
-### Parameters
-
-None
-
-### Response
-
-- result: Array[UserWithdrawal | ReferralBonus | SVSCard | RewardActivity]
-
-UserWithdrawal:
-
-- id: Number
-- date: Number
-- address: String
-- amount: Number - in satoshis
-- txId: String - Optional
-- confirmations: Number - Optional
-- activityType: String - always Withdrawal
-
-ReferralBonus:
-
-- id: Number
-- date: Number
-- amount: Number - in satoshis
-- bonusType: String - [NewUser, SignUpBonus, PurchasedGiftCardBonus]
-
-SVSCard:
-
-- cardType: String - Always "SVS" for
-- id: Number - TBC's id for this order
-- name: String - Name of company
-- date: Number - Epoch second of when order was created
-- isOpenLoop: Boolean
-- amountUsd: Number - USD value of the purchased card
-- amountSats: Number - Amount of sats charged for the card
-- btcPrice: Number - The bitcoin price at the time of the purchase
-- archived: Boolean - if the user has archived this card
-- status: String - [Unpaid, Pending, Completed, Cancelled, Sent, Claimed, SentToFulfillment, Shipped]
-- paymentType: String - [Lightning, CreditCard]
-- claimData: SVSGiftCardClaimData
-- activityType: String - always PurchasedGiftCard
-
-SVSGiftCardClaimData:
-
-- claimLink: String - Optional, link to claim gift card
-- barcodePath: String - Optional, link to image of barcode
-- barcodeChars: String - Optional, characters that represent the barcode
-- barcodeType: String - type of barcode [None, Code128, QR, PDF417, Aztec, ITF, _2D, Code39, Code93]
-- codes: Array[Code]
-
-RewardActivity:
-- id: Long,
-- rewardType: String
-- rewardSubtype: String
-- amount: Number - Optional reward amount in sats
-- amountUsd: Number - Optional reward amount in USD
-- date: Number - Epoch second of when reward was issued
-- merchant: String - The merchant that issued the reward
-- imageUrl: String - Optional logo image url
-- transactionAmount: Number - Original transaction amount in USD
-- description: String - Description of the reward activity
-- surveyUrl: String - Optional survey url
-
-Code:
-
-- label: String - Optional
-- value: String
-
-**Example**
-```json
-[
-  {
-    "id": 1,
-    "date": 1643748712,
-    "address": "bc1q48t2wq27gturlm5syjy8ah2qqv0yflrm3hwmms",
-    "amount": 100000,
-    "txId": "84db03d5b4640ee253035861a6334d97672555c42cd0164b5ba5ac1e50320097",
-    "confirmations": 42,
-    "activityType": "Withdrawal"
-  },
-  {
-    "id": 1,
-    "date": 1643748792,
-    "amount": 1000,
-    "activityType": "SignUpBonus"
-  },
-  {
-    "cardType": "SVS",
-    "id": 1,
-    "productId": "SVR1020504",
-    "name": "GameStop",
-    "date": 1638761037,
-    "amountUsd": 50.00,
-    "amountSats": 131504,
-    "satsBack": 250,
-    "btcPrice": 50000,
-    "archived": false,
-    "status": "Completed",
-    "paymentType": "Lightning",
-    "activityType": "PurchasedGiftCard",
-    "claimData": {
-      "barcodePath": "https://stage-bc.egifter.com/?q=252210036108000008114052189129184108005199060058201028173022082133063207176138149027110181052026123053038068146123131045113238048057084034011195237049114160115245013203102167161084119161029014164070129180247076171039079019044224070132036109",
-      "barcodeType": "Code128",
-      "codes": [
-        {
-          "label": "Code",
-          "value": "8611795736152316"
-        }
-      ]
-    }
-  }
-]
-```
-
-<br> 
-
-## List Purchased Cards
-
-Returns all the gift cards the user has purchased, sorted by the date descending.
-
-Request: `GET <server-url>/user/giftcards`
-
-needsToken: true
-
-### Query String Params
-
-- size: Number - Optional, number of items to return
-- offset: Number - Optional, offset in the list of the items to return
-
-### Parameters
-
-None
-
-### Response
-
-Object containing arrays of products. Each array is named by the provider, since we only support SVS at the time, this will be the only array.
-
-The SVS array will be of card objects containing:
-
-- cardType: String - Always "SVS"
-- id: Number - TBC's id for this order
-- name: String - Name of company
-- date: Number - Epoch second of when order was created
-- isOpenLoop: Boolean
-- amountUsd: Number - USD value of the purchased card
-- amountSats: Number - Amount of sats charged for the card
-- btcPrice: Number - The bitcoin price at the time of the purchase
-- archived: Boolean - if the user has archived this card
-- status: String - [Unpaid, Pending, Completed, Cancelled, Sent, Claimed, SentToFulfillment, Shipped]
-- paymentType: String - [Lightning, CreditCard]
-- activityType: String - always PurchasedGiftCard
-- claimData: SVSGiftCardClaimData
-
-SVSGiftCardClaimData:
-
-- claimLink: String - Optional, link to claim gift card
-- barcodePath: String - Optional, link to image of barcode
-- barcodeChars: String - Optional, characters that represent the barcode
-- barcodeType: String - type of barcode [None, Code128, QR, PDF417, Aztec, ITF, _2D, Code39, Code93]
-- codes: Array[Code]
-
-Code:
-
-- label: String - Optional
-- value: String
-
-**Example**
-
-```json
-{
-  "svs": [
-    {
-      "cardType": "SVS",
-      "id": 1,
-      "productId": "SVR1020504",
-      "name": "GameStop",
-      "date": 1638761037,
-      "amountUsd": 50.00,
-      "amountSats": 131504,
-      "satsBack": 250,
-      "btcPrice": 50000,
-      "archived": false,
-      "status": "Completed",
-      "paymentType": "Lightning",
-      "activityType": "PurchasedGiftCard",
-      "claimData": {
-        "barcodePath": "https://stage-bc.egifter.com/?q=252210036108000008114052189129184108005199060058201028173022082133063207176138149027110181052026123053038068146123131045113238048057084034011195237049114160115245013203102167161084119161029014164070129180247076171039079019044224070132036109",
-        "barcodeType": "Code128",
-        "codes": [
-          {
-            "label": "Code",
-            "value": "8611795736152316"
-          }
-        ]
-      }
-    }
-  ]
-}
-```
-
-### Potential Errors
-
-- Missing token
-- Invalid token
-- No user associated with token
-
-<br> 
-
-## Archive Gift card
-
-Archives a gift card if it currently unarchived. Unarchives a gift card if it currently archived.
-
-Request: `POST <server-url>/svs/archive-gift-card`
-
-needsToken: true
-
-### Parameters
-
-- cardId: Number - Same id returned in List Purchased Cards
-
-### Response
-
-- cardType: String - Always "SVS"
-- id: Number - TBC's id for this order
-- name: String - Name of company
-- date: Number - Epoch second of when order was created
-- isOpenLoop: Boolean
-- amountUsd: Number - USD value of the purchased card
-- amountSats: Number - Amount of sats charged for the card
-- btcPrice: Number - The bitcoin price at the time of the purchase
-- archived: Boolean - if the user has archived this card
-- status: String - [Unpaid, Pending, Completed, Cancelled, Sent, Claimed, SentToFulfillment, Shipped]
-- paymentType: String - [Lightning, CreditCard]
-- activityType: String - always PurchasedGiftCard
-- claimData: SVSGiftCardClaimData
-
-SVSGiftCardClaimData:
-
-- claimLink: String - Optional, link to claim gift card
-- barcodePath: String - Optional, link to image of barcode
-- barcodeChars: String - Optional, characters that represent the barcode
-- barcodeType: String - type of barcode [None, Code128, QR, PDF417, Aztec, ITF, _2D, Code39, Code93]
-- codes: Array[Code]
-
-Code:
-
-- label: String - Optional
-- value: String
-
-**Example**
-
-```json
-{
-  "cardType": "SVS",
-  "id": 1,
-  "productId": "SVR1020504",
-  "name": "GameStop",
-  "date": 1638761037,
-  "amountUsd": 50.00,
-  "amountSats": 131504,
-  "satsBack": 250,
-  "btcPrice": 50000,
-  "archived": false,
-  "status": "Completed",
-  "paymentType": "Lightning",
-  "activityType": "PurchasedGiftCard",
-  "claimData": {
-    "barcodePath": "https://stage-bc.egifter.com/?q=252210036108000008114052189129184108005199060058201028173022082133063207176138149027110181052026123053038068146123131045113238048057084034011195237049114160115245013203102167161084119161029014164070129180247076171039079019044224070132036109",
-    "barcodeType": "Code128",
-    "codes": [
-      {
-        "label": "Code",
-        "value": "8611795736152316"
-      }
-    ]
-  }
-}
-```
-
-### Potential Errors
-
-- Could not parse json to a ArchiveGiftCardRequest
-- Could not find order with given orderId
-- Order does not belong to current user
-- Order has not been completed
+- [get user profile](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/get_giftcard_user) (returns user account info, including balances, email, username, referral stats, and notification settings)
+- [update user profile](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/update_giftcard_profile) (update one or more user profile fields, such as username, email, name, preferred country/language, lightning address, and notification settings)
 
 <br>
 
-## Get Referral Activity
+## Gift Card Orders
+
+- [get all gift card orders](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/list_user_giftcards) (returns summary detail of completed gift card orders)
+- [get specific gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/get_giftcard_order) (returns full order details, including the claim codes once the order is complete)
+- [archive or unarchive gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/archive_giftcard)
+
+<br>
+
+## Account Activity
+
+## Get User Withdrawal History
+
+- [get user withdrawal history](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Withdrawal/getWithdrawalHistory)
+
+## Get User Referral History
 
 Request: `GET <server-url>/users/referral-activity`
 
@@ -379,40 +66,53 @@ ReferralBonus:
 
 <br>
 
-## Set Username
-Allows a user to set their username. This will result in an error if the username is already taken.
+**Note:** Summary referral data (eg, number of referrals and lifetime referral rewards) is also returned by the above-mentioned [get user profile](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Users/get_giftcard_user) endpoint.
 
-Request: `POST <server-url>/users/set-username`
+<br>
+
+## Get User Limits
+
+To see how much of the user's limit they've spent.
+
+Request: `POST <server-url>/svs/limits`
 
 needsToken: true
 
 ### Parameters
 
-- username: String
+- productId: String
 
 ### Response
 
-- result: Number - The user's TBC id
+- isOpenLoop: Boolean
+- monthlySpent: Number
+- weeklySpent: Number
+- dailySpent: Number
+- monthlyLimit: Number
+- weeklyLimit: Number
+- dailyLimit: Number
+- singleLimit: Number
 
 **Example**
+
 ```json
-1
+{
+  "isOpenLoop": false,
+  "monthlySpent": 400,
+  "weeklySpent": 300,
+  "dailySpent": 100,
+  "monthlyLimit": 150000,
+  "weeklyLimit": 50000,
+  "dailyLimit": 20000,
+  "singleLimit": 2000
+}
 ```
 
 ### Potential Errors
 
-- Could not parse json to a SetUsernameRequest
-- Username is already taken
-- No user found with id $userId
-- User must have email confirmed to set username
-- Invalid username: Username too short
-- Invalid username: Username too long
-- Invalid username: Username contains invalid character
-- Invalid username: Username must start with a letter
-- Invalid username: Illegal username
-- Invalid username: Username contains illegal string
+- Could not parse json to a GetUserLimitsRequest
 
-<br> 
+<br>
 
 ## Request Email Confirmation Code
 Allows a user to confirm their email address by sending them an email with a confirmation code.
@@ -466,50 +166,6 @@ null
 ### Potential Errors
 
 - Could not parse json to a RequestEmailCodeRequest
-
-<br> 
-
-## Get User Limits
-
-To see how much of the user's limit they've spent on a specific product.
-
-Request: `POST <server-url>/svs/limits`
-
-needsToken: true
-
-### Parameters
-
-- productId: String
-
-### Response
-
-- isOpenLoop: Boolean
-- monthlySpent: Number
-- weeklySpent: Number
-- dailySpent: Number
-- monthlyLimit: Number
-- weeklyLimit: Number
-- dailyLimit: Number
-- singleLimit: Number
-
-**Example**
-
-```json
-{
-  "isOpenLoop": false,
-  "monthlySpent": 400,
-  "weeklySpent": 300,
-  "dailySpent": 100,
-  "monthlyLimit": 150000,
-  "weeklyLimit": 50000,
-  "dailyLimit": 20000,
-  "singleLimit": 2000
-}
-```
-
-### Potential Errors
-
-- Could not parse json to a GetUserLimitsRequest
 
 <br> 
 
