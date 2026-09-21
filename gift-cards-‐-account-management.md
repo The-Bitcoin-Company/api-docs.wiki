@@ -14,7 +14,7 @@ These API endpoints relate to managing an existing user account. All response ex
 ## Gift Card Orders
 
 - [get all gift card orders](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/list_user_giftcards) (returns summary detail of completed gift card orders)
-- [get specific gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/get_giftcard_order) (returns full order details, including the claim codes once the order is complete)
+- [get specific gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/get_giftcard_order) (returns full order details, including claim codes if the order is complete)
 - [archive or unarchive gift card order](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/v2/docs/swagger.json#/Giftcards/archive_giftcard)
 
 <br>
