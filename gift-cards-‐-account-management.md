@@ -19,13 +19,11 @@ These API endpoints relate to managing an existing user account. All response ex
 
 <br>
 
-## Account Activity
-
-## Get User Withdrawal History
+## Withdrawal History
 
 - [get user withdrawal history](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Withdrawal/getWithdrawalHistory)
 
-## Get User Referral History
+## Referral History
 
 Request: `GET <server-url>/users/referral-activity`
 
@@ -70,17 +68,19 @@ ReferralBonus:
 
 <br>
 
-## List Favorite Brands
+## Manage Favorite Brands
+
+### List Favorite Brands
 
 Request: `GET <server-url>/users/favorite/brands`
 
 needsToken: true
 
-### Parameters
+#### Parameters
 
 None
 
-### Response
+#### Response
 
 - result: Array[String] - List of Favorite brands
 
@@ -93,17 +93,17 @@ None
 ]
 ```
 
-## Add Favorite Brands
+### Add Favorite Brands
 
 Request: `POST <server-url>/users/favorite/brands/add`
 
 needsToken: true
 
-### Parameters
+#### Parameters
 
 - brandNames: Vector[String]
 
-### Response
+#### Response
 
 - result: Array[String] - List of Favorite brands
 
@@ -118,17 +118,17 @@ needsToken: true
 
 <br> 
 
-## Remove Favorite Brands
+### Remove Favorite Brands
 
 Request: `POST <server-url>/users/favorite/brands/remove`
 
 needsToken: true
 
-### Parameters
+#### Parameters
 
 - brandName: String
 
-### Response
+#### Response
 
 - result: Array[String] - List of Favorite brands
 
