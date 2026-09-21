@@ -19,10 +19,6 @@ These API endpoints relate to managing an existing user account. All response ex
 
 <br>
 
-## Withdrawal History
-
-- [get user withdrawal history](https://api.dev.thebitcoincompany.com/openapi/ui/?url=https://api.dev.thebitcoincompany.com/openapi/api-docs/swagger.json#/Withdrawal/getWithdrawalHistory)
-
 ## Referral History
 
 Request: `GET <server-url>/users/referral-activity`
