@@ -89,6 +89,8 @@ None
 ]
 ```
 
+<br> 
+
 ### Add Favorite Brands
 
 Request: `POST <server-url>/users/favorite/brands/add`
